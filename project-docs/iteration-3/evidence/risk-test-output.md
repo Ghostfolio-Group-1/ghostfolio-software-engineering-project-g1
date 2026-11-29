@@ -2,7 +2,8 @@
 
 Mon Nov 30 task: test-output evidence for the demo script and report Section 7/9. Copied from
 CI, not memory — same source runs as `project-docs/iteration-3/report-sections/09-risk-section.md`
-(drafted Nov 27, PR #372). Done ahead of schedule on Nov 27.
+(drafted Nov 27, merged in PR #372 on 2026-11-28). Drafted ahead of schedule on Nov 27; refreshed
+Nov 29 (snapshot date) per Tharun's #374 review.
 
 CI runs (main, commit `31943be8`, 2026-11-27):
 
@@ -34,10 +35,19 @@ CI runs (main, commit `31943be8`, 2026-11-27):
 
 ## Integration
 
-The what-if/indicators integration spec (#317) is a `libs/react-ui` test and runs inside the Unit
-tests job rather than the separate `Integration tests` job (which only covers Tax, Dashboard,
-Charts, and a cross-feature screens suite). It passed in this run. This is a tooling-placement
-note, not a missing test.
+Two distinct Risk integration suites exist, covering different things:
+
+- `risk-what-if-and-indicators.integration.spec.tsx` (#317, UI<->API<->service<->data) is an
+  in-process test with mocked data-access dependencies. It's a `libs/react-ui` test and runs
+  inside the Unit tests job rather than the separate `Integration tests` job — a tooling
+  placement worth fixing, not a gap. It passed in this run.
+- `libs/react-ui/integration/screens.integration.tsx` runs inside the separate `Integration
+tests` job (Demo environment workflow) against the live, running API (not mocked), and
+  includes three Risk cases: the dashboard card against live `GET /risk/score`/`concentration`,
+  the warnings screen against live `GET /risk/warnings`, and the what-if simulator against live
+  `GET /portfolio/holdings` and `POST /risk/what-if`. This file is shared across Dashboard, Tax
+  and Risk, so it doesn't appear as a Risk-only suite in the job's file list, but all three Risk
+  cases inside it ran and passed in this CI run.
 
 ## End-to-end (Playwright, Demo environment -> E2E tests job)
 
