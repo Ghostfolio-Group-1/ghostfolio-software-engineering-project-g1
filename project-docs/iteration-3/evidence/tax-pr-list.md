@@ -19,7 +19,7 @@ Total authored and merged PRs: 51
 | [#13](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/pull/13)   | 2026-09-25       | Iteration 1 | docs(tax): define implementation backlog                                 |
 | [#15](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/pull/15)   | 2026-09-28       | Iteration 1 | [Tax][Iteration 1] Peer review performance chart data model              |
 | [#16](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/pull/16)   | 2026-09-29       | Iteration 1 | [Tax][Iteration 1] Add tax design and architecture report section        |
-| [#48](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/pull/48)   | 2026-10-03       | Iteration 2 | [Tax][Iteration 2] Close DR-1ΓÇô3 and add Scrum notes                    |
+| [#48](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/pull/48)   | 2026-10-03       | Iteration 2 | [Tax][Iteration 2] Close DR-1–3 and add Scrum notes                      |
 | [#59](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/pull/59)   | 2026-10-05       | Iteration 2 | Tharun/2026 10 05 52 tax decisions                                       |
 | [#72](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/pull/72)   | 2026-10-06       | Iteration 2 | [Tax][Oct 6] Add nullable withholdingTax to Order and DTOs               |
 | [#80](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/pull/80)   | 2026-10-07       | Iteration 2 | feat(tax): validate withholding tax persistence (#79)                    |

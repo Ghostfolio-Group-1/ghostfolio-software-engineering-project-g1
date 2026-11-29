@@ -66,7 +66,7 @@ distinct PRs authored by other contributors remain.
 | [#362](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/pull/362) | sesha456        | MERGED   | fix(risk): last bug-fix-day fixes - Active label spacing + cash double-count                |
 | [#365](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/pull/365) | sesha456        | OPEN     | test(risk): confirm what-if inherits the #323 cash-exclusion fix                            |
 | [#372](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/pull/372) | sesha456        | MERGED   | docs(risk): draft Risk section of the report from merged PRs and QA log                     |
-| [#374](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/pull/374) | sesha456        | OPEN     | docs(risk): Nov 30 demo script and PR/review/test evidence export                           |
+| [#374](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/pull/374) | sesha456        | MERGED   | docs(risk): Nov 30 demo script and PR/review/test evidence export                           |
 
 ## Evidence interpretation
 
