@@ -88,7 +88,7 @@ users as part 1, rebuilt from `main` at `4b2314a01`.
 | ID   | Test                      | Steps                                                                 | Expected                                                         | Result | Issue                                                 |
 | ---- | ------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------- | ------ | ----------------------------------------------------- |
 | P-01 | Deploy from a clean stack | `down -v`, `up --build -d`, wait for `/api/v1/health`, seed the users | API healthy, 5 demo users seeded, no manual steps; time recorded | PASS   | healthy after 332s (image build 309s), 5 users seeded |
-| P-02 | Smoke test the routes     | `./scripts/demo-smoke.sh`                                             | Every route OK, script exits 0                                   | PASS   | 9 routes OK, exit 0                                   |
+| P-02 | Smoke test the routes     | `./scripts/demo-smoke.sh`                                             | Every route OK, script exits 0                                   | PASS   | 8 routes OK (plus sign-up step), exit 0               |
 
 ### Charts (Overview page chart)
 

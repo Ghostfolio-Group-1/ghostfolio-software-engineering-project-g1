@@ -40,7 +40,7 @@ The Angular host (`gf-react-host`) supplies the authenticated fetch (token, impe
 ### 1.3 Changes from the Week 1 design
 
 - **Planned but not built:** benchmark comparison (#160) and return comparison (#105). Their QA row (C-08) is recorded as BLOCKED.
-- **Built but not reachable from a page:** the waterfall card (#356). The drawdown card is mounted under the Overview chart by #364.
+- **Built but not reachable from a page:** the waterfall card (#356). The drawdown card mount under the Overview chart is pending in open PR #364.
 - **Changed after QA:** the Overview page now scrolls from the top instead of centring a fixed-height box (#295), which fixed the clipped chart controls found in QA (C-01, #353).
 - **Open contract question:** the portfolio total differs between Charts (no cash) and the Risk what-if (with cash) (#355, D-02).
 
@@ -74,7 +74,7 @@ Week 3 baseline for comparison (main `fb1efd6`, Nov 20): 1,508 unit tests passed
 
 ### 2.3 How tests were checked
 
-- **Break on purpose.** A reviewer approves a test only after seeing it fail when the code is wrong. For example, removing the drawdown mount fails the interactive-chart spec (#364), and making the React host ignore the OS colour scheme fails 2 of the 4 host tests (#360).
+- **Break on purpose.** A reviewer approves a test only after seeing it fail when the code is wrong. For example, removing the drawdown mount fails the interactive-chart spec (in open PR #364), and making the React host ignore the OS colour scheme fails 2 of the 4 host tests (#360).
 - **Blocked is not pass.** Steps that depend on work that is not on `main` are recorded as BLOCKED with the issue that unblocks them (export #190, tax-relevance filter #242, benchmark #160 / #105, dashboard card links #354).
 - **One source down.** The dashboard integration test makes the Tax service throw and checks HTTP 200, the Tax section `unavailable`, and Risk and Charts still present.
 
@@ -102,22 +102,22 @@ All screens were tested on a clean demo stack (`down -v`, rebuild, seed five dem
 | 2. Charts, Dashboard, deploy, Redis drill (Nov 24) | 21      | 12   | 7    | 2       |
 | **Total**                                          | 42      | 28   | 10   | 4       |
 
-The clean deployment came up healthy in 332 s (309 s of that was the image build), seeded all five users without manual steps, and passed all 9 smoke routes.
+The clean deployment came up healthy in 332 s (309 s of that was the image build), seeded all five users without manual steps, and passed all 8 smoke routes (plus the sign-up step, which is not a route).
 
 ### 3.2 Defects found
 
-| Issue | Found by               | What                                                                    | Owner                 | State at freeze (Nov 25)                 |
-| ----- | ---------------------- | ----------------------------------------------------------------------- | --------------------- | ---------------------------------------- |
-| #341  | R-07                   | Risk rule scores had no label                                           | Sesha                 | Fixed, re-tested PASS                    |
-| #343  | R-04                   | Target-allocation warnings showed the deviation as the holding's share  | Sesha                 | Fixed, re-tested PASS                    |
-| #342  | R-09, T-09, C-06, D-09 | React screens stayed light when Appearance was Auto and the OS was dark | Raniya, Arthur        | Fixed (#295, tests #360), re-tested PASS |
-| #344  | T-07                   | Tax money values shown as raw decimals                                  | Tharun                | Fixed (#349) after the regression run    |
-| #353  | C-01                   | Overview chart controls clipped under the header at 100 % zoom          | Arthur                | Fixed by #295 (re-test Nov 30)           |
-| #338  | C-05                   | No keyboard focus ring on chart toggles                                 | Arthur                | PR open                                  |
-| #356  | C-07                   | Drawdown and waterfall cards not mounted on any page                    | Arthur                | Drawdown in #364; waterfall open         |
-| #355  | D-02                   | Portfolio total differs between Charts, Risk what-if and Overview       | Raniya, Arthur, Sesha | Open                                     |
-| #357  | X-02                   | Dashboard stays on "Loading…" when Redis is down                        | Raniya                | Open                                     |
-| #354  | D-07 (BLOCKED)         | Dashboard cards do not link to their pages                              | Raniya                | Open                                     |
+| Issue | Found by               | What                                                                    | Owner                 | State at freeze (Nov 25)                                                    |
+| ----- | ---------------------- | ----------------------------------------------------------------------- | --------------------- | --------------------------------------------------------------------------- |
+| #341  | R-07                   | Risk rule scores had no label                                           | Sesha                 | Fixed, re-tested PASS                                                       |
+| #343  | R-04                   | Target-allocation warnings showed the deviation as the holding's share  | Sesha                 | Fixed, re-tested PASS                                                       |
+| #342  | R-09, T-09, C-06, D-09 | React screens stayed light when Appearance was Auto and the OS was dark | Raniya, Arthur        | Fixed (#295, tests #360); re-tested PASS on the #360 build, re-check Nov 30 |
+| #344  | T-07                   | Tax money values shown as raw decimals                                  | Tharun                | Fixed (#349) after the regression run                                       |
+| #353  | C-01                   | Overview chart controls clipped under the header at 100 % zoom          | Arthur                | Fixed by #295 (re-test Nov 30)                                              |
+| #338  | C-05                   | No keyboard focus ring on chart toggles                                 | Arthur                | PR open                                                                     |
+| #356  | C-07                   | Drawdown and waterfall cards not mounted on any page                    | Arthur                | Drawdown pending in open PR #364; waterfall open                            |
+| #355  | D-02                   | Portfolio total differs between Charts, Risk what-if and Overview       | Raniya, Arthur, Sesha | Open                                                                        |
+| #357  | X-02                   | Dashboard stays on "Loading…" when Redis is down                        | Raniya                | Open                                                                        |
+| #354  | D-07 (BLOCKED)         | Dashboard cards do not link to their pages                              | Raniya                | Open                                                                        |
 
 Every failure had a merged fix or an open issue with an owner at the 6 PM freeze on Nov 25, which is the freeze rule.
 
