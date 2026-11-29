@@ -22,8 +22,9 @@ date) per Tharun's #374 review. Uses the seeded demo users from
   seeded demo accounts deliberately lack the `updateUserSettings` permission needed to persist
   a threshold change and will surface `RISK_FORBIDDEN` if a save is attempted (see
   `risk-thresholds-usability.spec.ts`). Call out that this exact path (label spacing, toggle-off
-  state) had two QA fixes this iteration (#336's label fix, #307's toggle-off test) - the real
-  persisted save/reset round trip for this field is what #307's E2E test proves against a fresh,
+  state) had two QA fixes this iteration (#336's label fix, #307's component test for the
+  toggle-off behaviour) - the real persisted save/reset round trip for this field is what
+  `risk-thresholds-usability.spec.ts` (added in #336) proves end-to-end against a fresh,
   authorized account, not the demo account shown live here.
 - Switch user to `demo-risk-target`: show the Target Allocation deviation warning with the real
   percentage and points-off-target wording (#343, fixed and regression-tested in #348).

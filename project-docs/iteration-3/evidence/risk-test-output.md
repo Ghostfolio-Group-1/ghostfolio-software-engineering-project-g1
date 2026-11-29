@@ -62,5 +62,7 @@ tests` job (Demo environment workflow) against the live, running API (not mocked
 
 Risk usability checklist (R-01-R-10): 9 PASS, 1 FAIL (R-09, dark-theme contrast, shared root
 cause #342 - fixed and re-verified). Bug issues from this pass: #341 and #343, both closed with
-regression tests (#336, #348). Dashboard cross-check D-02: Risk side fixed in #362/#365 (see
-report section for detail); Overview's separate figure stays open under #355.
+regression tests (#336, #348). Dashboard cross-check D-02: Risk side's production fix is merged
+in #362 (cash-exclusion applied to the what-if path); #365 adds the regression test and QA-log
+update for it and is still open, awaiting Arthur's and Raniya's sign-off (see report section for
+detail). Overview's separate figure stays open under #355.
