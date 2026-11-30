@@ -1,8 +1,12 @@
 # Report Section 9 (draft) — Risk
 
 Owner: Sesha Siva Sankar. Drafted Fri Nov 27, 2026 per Iteration 3 Sprint Plan Rev2 Section 5
-(Fri Nov 27 row) and QA Execution Plan Rev2 Part A1, from merged PRs and the QA log. Final
-check against merged PRs/issues is due Dec 1 (Sprint Plan Section 7).
+(Fri Nov 27 row) and QA Execution Plan Rev2 Part A1, from merged PRs and the QA log. **Final
+check against merged PRs/issues done Dec 1** (Sprint Plan Section 7; done ahead of schedule on
+Nov 30 at the user's request): re-checked every PR and issue number below against live GitHub
+state and confirmed main is still green (`Build code` and `Demo environment` both passed on the
+latest main commit, `d674057d`); nothing Risk-related has merged since the Nov 28 #372 merge, so
+no content below changed as a result of this check.
 
 All test counts and coverage figures below are copied from CI, not written from memory:
 
@@ -73,10 +77,11 @@ Risk usability checklist (R-01–R-10): 9 PASS, 1 FAIL (R-09, dark-theme contras
 
 Dashboard-level cross-check (D-02, QA C/D section): Risk what-if's `portfolio.valueBefore` disagreed with Charts/Dashboard (10,640 vs 10,140) — same root cause as carry-over issue #323 (synthetic CASH holding double-counted), extending to a fourth caller (`WhatIfService`) that hadn't been locked down by a test. Fixed in #362 (production fix) and #365 (regression test + QA-log update, late/post-freeze). On #365, Tharun confirmed there are no remaining technical concerns with the regression test itself, but formal PR approval is still pending on the procedural items: Arthur's post-freeze approval and Raniya's QA-log confirmation. Overview's separate 9,640 reading is a distinct, still-open discrepancy outside the Risk module; #355 stays open for that.
 
-## Open items at today's draft
+## Open items as of the Dec 1 final check
 
 - #355 (QA D-02) stays open: Overview's 9,640 figure is unreconciled.
-- PR #365 awaiting Arthur's and Raniya's sign-off before merge (no outstanding technical concerns on the test itself).
+- PR #365 awaiting Arthur's and Raniya's sign-off before merge (no outstanding technical concerns on the test itself; re-requested from both as of Nov 29).
 - PR #351 (Risk UI redesign, closes #350) is open and unmerged — presentational only, not yet shipped.
 - No committed Nov 12 demo acceptance record found in the repo; flagged to Arthur rather than assumed.
-- No other open Risk defects as of this draft (#341, #343, #342 all closed with regression tests).
+- No other open Risk defects as of this check (#341, #343, #342 all closed with regression tests).
+- Demo segment: see `project-docs/iteration-3/evidence/risk-demo-recording-log.md` for recording status.
