@@ -134,6 +134,11 @@ export const internalRoutes = {
     routerLink: ['/auth'],
     title: $localize`Sign in`
   },
+  dashboard: {
+    path: 'dashboard',
+    routerLink: ['/dashboard'],
+    title: $localize`Dashboard`
+  },
   home: {
     path: 'home',
     routerLink: ['/home'],
@@ -219,6 +224,16 @@ export const internalRoutes = {
         routerLink: ['/portfolio', 'fire'],
         title: 'FIRE'
       },
+      risk: {
+        path: 'risk',
+        routerLink: ['/portfolio', 'risk'],
+        title: $localize`Risk`
+      },
+      tax: {
+        path: 'tax',
+        routerLink: ['/portfolio', 'tax'],
+        title: $localize`Tax analytics`
+      },
       xRay: {
         path: 'x-ray',
         routerLink: ['/portfolio', 'x-ray'],
@@ -226,6 +241,11 @@ export const internalRoutes = {
       }
     },
     title: $localize`Portfolio`
+  },
+  risk: {
+    path: 'risk',
+    routerLink: ['/risk'],
+    title: $localize`Risk`
   },
   webauthn: {
     excludeFromAssistant: true,

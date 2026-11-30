@@ -113,6 +113,51 @@ describe('RiskEvaluationService', () => {
     expect(cash.actual).toBeCloseTo(0.1, 4); // 10000 / 100000
   });
 
+  // Issue #323 (confirmed live against the demo-risk-concentrated seed data
+  // on Wed 11/25): PortfolioService.getHoldings() can return a synthetic
+  // CASH-subclass position (here, a "USD" holding worth the account's cash
+  // balance) in the same holdings array passed to evaluate() - in addition
+  // to that same cash being passed separately as cashBalance. Before the
+  // fix this double-counted the $500 cash into both holdingsValue and
+  // portfolioValue (9000 + 640 + 500 = 10,140 holdingsValue, +500 cashBalance
+  // = 10,640 portfolioValue - the exact numbers Raniya reported from the
+  // live what-if response), and understated SingleStockConcentration's
+  // percentage (9000/10,140 instead of 9000/9,640). Reverting the
+  // investableHoldings filter in RiskEvaluationService.evaluate() locally
+  // reproduces both wrong numbers (confirmed).
+  it('excludes a synthetic CASH holding from holdingsValue/portfolioValue and concentration %, since it duplicates cashBalance', () => {
+    const holdingsWithSyntheticCash = [
+      holding({ symbol: 'AAPL', value: 9000 }),
+      holding({ symbol: 'MSFT', value: 640 }),
+      {
+        assetProfile: { assetSubClass: 'CASH', currency: 'USD', symbol: 'USD' },
+        quantity: 500,
+        marketPrice: 1
+      } as unknown as PortfolioPosition
+    ];
+
+    const evaluation = service.evaluate({
+      baseCurrency: 'USD',
+      cashBalance: 500,
+      holdings: holdingsWithSyntheticCash
+    });
+
+    expect(evaluation.holdingsValue).toBe(9640);
+    expect(evaluation.portfolioValue).toBe(10140);
+
+    const singleStock = evaluation.thresholdInputs.find(
+      (input) => input.ruleKey === 'SingleStockConcentration'
+    );
+
+    expect(singleStock.actual).toBeCloseTo(9000 / 9640, 4);
+
+    const cash = evaluation.thresholdInputs.find(
+      (input) => input.ruleKey === 'CashAllocation'
+    );
+
+    expect(cash.actual).toBeCloseTo(500 / 10140, 4);
+  });
+
   it('reports PortfolioVolatility as NO_DATA when no volatility input is supplied', () => {
     const evaluation = service.evaluate({
       baseCurrency: 'USD',
@@ -260,6 +305,52 @@ describe('RiskEvaluationService', () => {
     // MSFT: actual 0.6667 vs target 0.5 -> |deviation| 0.1667 (tie; either
     // can be "worst", so just assert the magnitude).
     expect(target.actual).toBeCloseTo(0.1667, 4);
+  });
+
+  // QA R-04 (Mon 11/23, issue #343): evaluateTargetAllocation() used to
+  // build thresholdInputs/warningInputs with only the deviation magnitude
+  // in `actual`, so the resulting warning claimed the user held 66.7% of a
+  // bucket they actually hold 33.3% of (actual vs deviation swapped in the
+  // rendered message). Deleting targetAllocationDetail here locally
+  // reproduces that wrong "AAPL is 16.7% of your portfolio" string
+  // (confirmed - 16.7% is the deviation, not AAPL's real 33.3% weight).
+  it('produces a target-allocation warning message with the real holding percentage, not the deviation', () => {
+    const evaluation = service.evaluate({
+      baseCurrency: 'USD',
+      cashBalance: 0,
+      holdings,
+      targetAllocation: {
+        groupBy: 'symbol',
+        isActive: true,
+        targets: [
+          { key: 'AAPL', percentage: 0.5 },
+          { key: 'MSFT', percentage: 0.5 }
+        ]
+      }
+    });
+
+    const warnings = service.calculateWarnings(evaluation);
+    const targetWarnings = warnings.filter(
+      (warning) => warning.ruleKey === 'TargetAllocationDeviation'
+    );
+    const aapl = targetWarnings.find(
+      (warning) => warning.subject.value === 'AAPL'
+    );
+    const msft = targetWarnings.find(
+      (warning) => warning.subject.value === 'MSFT'
+    );
+
+    // AAPL: holds 30000/90000 = 33.3%, 16.7 points below its 50% target.
+    expect(aapl).toBeDefined();
+    expect(aapl.message).toBe(
+      'AAPL is 33.3% of your portfolio, 16.7 points below your 50.0% target.'
+    );
+
+    // MSFT: holds 60000/90000 = 66.7%, 16.7 points above its 50% target.
+    expect(msft).toBeDefined();
+    expect(msft.message).toBe(
+      'MSFT is 66.7% of your portfolio, 16.7 points above your 50.0% target.'
+    );
   });
 
   it('calculateWarnings() returns the same warnings ThresholdEngineService would produce from the evaluation', () => {

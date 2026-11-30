@@ -24,14 +24,17 @@ export function toBenchmarkComparisonResponse({
   portfolioHistory: readonly HistoricalDataItem[];
   startDate: string;
 }): BenchmarkComparisonResponse {
-  const portfolioValues = readPortfolioValues(portfolioHistory);
+  const portfolioPerformance = readPortfolioPerformance(portfolioHistory);
   const benchmarkPrices = readBenchmarkPrices(benchmarkHistory);
   const benchmarkAvailableFrom = benchmarkPrices[0]?.date ?? startDate;
 
   let effectiveStart = startDate;
 
-  if (portfolioValues[0] && portfolioValues[0].date > effectiveStart) {
-    effectiveStart = portfolioValues[0].date;
+  if (
+    portfolioPerformance[0] &&
+    portfolioPerformance[0].date > effectiveStart
+  ) {
+    effectiveStart = portfolioPerformance[0].date;
   }
 
   if (benchmarkAvailableFrom > effectiveStart) {
@@ -52,7 +55,7 @@ export function toBenchmarkComparisonResponse({
   const dailyPoints = alignIndexedPoints({
     benchmarkPrices,
     endDate,
-    portfolioValues,
+    portfolioPerformance,
     startDate: effectiveStart
   });
 
@@ -75,12 +78,12 @@ export function toBenchmarkComparisonResponse({
 function alignIndexedPoints({
   benchmarkPrices,
   endDate,
-  portfolioValues,
+  portfolioPerformance,
   startDate
 }: {
   benchmarkPrices: readonly { date: string; value: number }[];
   endDate: string;
-  portfolioValues: readonly { date: string; value: number }[];
+  portfolioPerformance: readonly { date: string; value: number }[];
   startDate: string;
 }): {
   date: string;
@@ -95,7 +98,7 @@ function alignIndexedPoints({
     benchmark: number;
   }[] = [];
 
-  for (const portfolio of portfolioValues) {
+  for (const portfolio of portfolioPerformance) {
     if (portfolio.date < startDate || portfolio.date > endDate) {
       continue;
     }
@@ -125,33 +128,38 @@ function alignIndexedPoints({
 
   const basePortfolio = raw[0].portfolio;
   const baseBenchmark = raw[0].benchmark;
+  const basePortfolioFactor = 1 + basePortfolio;
 
-  if (basePortfolio === 0 || baseBenchmark === 0) {
+  if (basePortfolioFactor === 0 || baseBenchmark === 0) {
     return [];
   }
 
   return raw.map(({ date, portfolio, benchmark }) => {
     return {
       date,
-      portfolioReturn: (portfolio / basePortfolio) * 100,
+      // Index values: 100 at the first aligned day (not percent returns).
+      portfolioReturn: ((1 + portfolio) / basePortfolioFactor) * 100,
       benchmarkReturn: (benchmark / baseBenchmark) * 100
     };
   });
 }
 
-function readPortfolioValues(
+function readPortfolioPerformance(
   history: readonly HistoricalDataItem[]
 ): { date: string; value: number }[] {
   const pointsByDate = new Map<string, number>();
 
   for (const item of history) {
-    const value = readPortfolioValue(item);
+    const performance = item.netPerformanceInPercentageWithCurrencyEffect;
 
-    if (value === undefined) {
+    // Deposits inflate netWorth; Ghostfolio's performance series does not.
+    // Skip days without that field so value-only history cannot be mistaken
+    // for return.
+    if (performance === undefined || !Number.isFinite(performance)) {
       continue;
     }
 
-    pointsByDate.set(item.date, value);
+    pointsByDate.set(item.date, performance);
   }
 
   return [...pointsByDate.entries()]
@@ -179,21 +187,6 @@ function readBenchmarkPrices(
     .map(([date, value]) => {
       return { date, value };
     });
-}
-
-function readPortfolioValue(item: HistoricalDataItem): number | undefined {
-  if (Number.isFinite(item.netWorth)) {
-    return item.netWorth;
-  }
-
-  const holdings = item.valueWithCurrencyEffect ?? item.value;
-  const cash = item.totalCashInBaseCurrency;
-
-  if (!Number.isFinite(holdings) && !Number.isFinite(cash)) {
-    return undefined;
-  }
-
-  return (holdings ?? 0) + (cash ?? 0);
 }
 
 function resolveGranularity({

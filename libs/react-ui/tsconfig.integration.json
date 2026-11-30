@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../dist/out-tsc",
+    "module": "preserve",
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "types": ["jest", "node"]
+  },
+  "include": [
+    "integration/**/*.ts",
+    "integration/**/*.tsx",
+    "jest.integration.config.ts",
+    "src/**/*.d.ts"
+  ]
+}

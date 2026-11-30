@@ -261,12 +261,12 @@ describe('ChartsController contract: GET /charts/benchmark-comparison', () => {
         },
         {
           date: '2026-03-02',
-          portfolioReturn: (1100 / 1000) * 100,
+          portfolioReturn: ((1 + 0.1) / (1 + 0)) * 100,
           benchmarkReturn: (110 / 100) * 100
         },
         {
           date: '2026-03-03',
-          portfolioReturn: (1050 / 1000) * 100,
+          portfolioReturn: ((1 + 0.05) / (1 + 0)) * 100,
           benchmarkReturn: (105 / 100) * 100
         }
       ]

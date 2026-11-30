@@ -32,6 +32,16 @@ describe('ThresholdEngineService', () => {
       ).toBe('GREEN');
     });
 
+    it('is YELLOW exactly at the red line, not RED (fail is strictly above there too)', () => {
+      expect(
+        service.calculateSeverity({
+          actual: 0.25,
+          ruleKey: 'SingleStockConcentration',
+          subject: { type: 'stock', value: 'AAPL' }
+        })
+      ).toBe('YELLOW');
+    });
+
     it('handles band rules correctly on both sides (volatility)', () => {
       expect(
         service.calculateSeverity({
@@ -56,6 +66,20 @@ describe('ThresholdEngineService', () => {
           subject: { type: 'portfolio', value: 'volatility' }
         })
       ).toBe('YELLOW'); // between redMin (0.05) and thresholdMin (0.10)
+    });
+
+    it('is GREEN at both inclusive band edges, YELLOW at both inclusive red-band edges (volatility defaults: thresholdMin 0.10, thresholdMax 0.25, redThresholdMin 0.05, redThresholdMax 0.35)', () => {
+      const severityOf = (actual: number) =>
+        service.calculateSeverity({
+          actual,
+          ruleKey: 'PortfolioVolatility',
+          subject: { type: 'portfolio', value: 'volatility' }
+        });
+
+      expect(severityOf(0.1)).toBe('GREEN');
+      expect(severityOf(0.25)).toBe('GREEN');
+      expect(severityOf(0.05)).toBe('YELLOW');
+      expect(severityOf(0.35)).toBe('YELLOW');
     });
 
     it('returns NO_DATA when actual is null', () => {
@@ -126,6 +150,52 @@ describe('ThresholdEngineService', () => {
 
       expect(warning.message).toBe(
         'AAPL is 33.3% of your portfolio, above the 25.0% red limit.'
+      );
+    });
+
+    // QA R-04 (Mon 11/23, issue #343): without targetAllocationDetail this
+    // fell through to the ceiling template above and used `actual` (the
+    // deviation magnitude, 0.5) as if it were the bucket's real holding
+    // percentage, producing the false "FIXED_INCOME is 50.0% of your
+    // portfolio" for a bucket the user holds 0% of. Reverting this test's
+    // input to omit targetAllocationDetail reproduces that exact wrong
+    // string (confirmed).
+    it('uses the dedicated target-allocation template when targetAllocationDetail is present, not the ceiling template', () => {
+      const [warning] = service.calculateWarnings([
+        {
+          actual: 0.5,
+          ruleKey: 'TargetAllocationDeviation',
+          subject: { type: 'bucket', value: 'FIXED_INCOME' },
+          targetAllocationDetail: {
+            actualAllocation: 0,
+            deviation: -0.5,
+            targetAllocation: 0.5
+          }
+        }
+      ]);
+
+      expect(warning.severity).toBe('RED');
+      expect(warning.message).toBe(
+        'FIXED_INCOME is 0.0% of your portfolio, 50.0 points below your 50.0% target.'
+      );
+    });
+
+    it('uses "above" wording in the target-allocation template when the bucket is over its target', () => {
+      const [warning] = service.calculateWarnings([
+        {
+          actual: 0.2,
+          ruleKey: 'TargetAllocationDeviation',
+          subject: { type: 'bucket', value: 'EQUITY' },
+          targetAllocationDetail: {
+            actualAllocation: 0.7,
+            deviation: 0.2,
+            targetAllocation: 0.5
+          }
+        }
+      ]);
+
+      expect(warning.message).toBe(
+        'EQUITY is 70.0% of your portfolio, 20.0 points above your 50.0% target.'
       );
     });
 

@@ -222,6 +222,31 @@ describe('GET /api/v1/charts/benchmark-comparison (end to end)', () => {
   const getRange = jest.fn();
   const getSymbolProfiles = jest.fn();
 
+  // Indexed from Ghostfolio performance, not netWorth, so a deposit with 0%
+  // performance stays flat against the benchmark.
+  const benchmarkPerformanceHistory = [
+    {
+      date: '2026-01-05',
+      netPerformanceInPercentageWithCurrencyEffect: 0,
+      netWorth: 3000
+    },
+    {
+      date: '2026-02-02',
+      netPerformanceInPercentageWithCurrencyEffect: 0.1,
+      netWorth: 3950
+    },
+    {
+      date: '2026-03-02',
+      netPerformanceInPercentageWithCurrencyEffect: 0.12,
+      netWorth: 3970
+    },
+    {
+      date: '2026-04-01',
+      netPerformanceInPercentageWithCurrencyEffect: 0.2,
+      netWorth: 4100
+    }
+  ];
+
   let app: INestApplication;
 
   beforeAll(async () => {
@@ -254,7 +279,7 @@ describe('GET /api/v1/charts/benchmark-comparison (end to end)', () => {
     getRange.mockReset();
     getSymbolProfiles.mockReset();
     getPerformance.mockResolvedValue({
-      chart: performanceHistoryFixture,
+      chart: benchmarkPerformanceHistory,
       dateOfFirstActivity: new Date(2026, 0, 5)
     });
     getSymbolProfiles.mockResolvedValue([
@@ -299,17 +324,17 @@ describe('GET /api/v1/charts/benchmark-comparison (end to end)', () => {
         },
         {
           date: '2026-02-02',
-          portfolioReturn: (3950 / 3000) * 100,
+          portfolioReturn: ((1 + 0.1) / (1 + 0)) * 100,
           benchmarkReturn: (110 / 100) * 100
         },
         {
           date: '2026-03-02',
-          portfolioReturn: (3970 / 3000) * 100,
+          portfolioReturn: ((1 + 0.12) / (1 + 0)) * 100,
           benchmarkReturn: (120 / 100) * 100
         },
         {
           date: '2026-04-01',
-          portfolioReturn: (4100 / 3000) * 100,
+          portfolioReturn: ((1 + 0.2) / (1 + 0)) * 100,
           benchmarkReturn: (130 / 100) * 100
         }
       ]
@@ -341,7 +366,7 @@ describe('GET /api/v1/charts/benchmark-comparison (end to end)', () => {
       },
       {
         date: '2026-04-01',
-        portfolioReturn: (4100 / 3970) * 100,
+        portfolioReturn: ((1 + 0.2) / (1 + 0.12)) * 100,
         benchmarkReturn: (132 / 120) * 100
       }
     ]);
