@@ -56,10 +56,14 @@ describe('RiskThresholdRow', () => {
     });
 
     expect(
-      container.querySelector('[aria-label="SingleStockConcentration-max"]')
+      container.querySelector(
+        '[aria-label="Single stock concentration Warning max"]'
+      )
     ).not.toBeNull();
     expect(
-      container.querySelector('[aria-label="SingleStockConcentration-min"]')
+      container.querySelector(
+        '[aria-label="Single stock concentration Warning min"]'
+      )
     ).toBeNull();
     expect(container.textContent).not.toContain('Customized');
   });
@@ -76,7 +80,7 @@ describe('RiskThresholdRow', () => {
     });
 
     expect(
-      container.querySelector('[aria-label="PortfolioVolatility-min"]')
+      container.querySelector('[aria-label="Volatility estimate Warning min"]')
     ).not.toBeNull();
     expect(container.textContent).toContain('Customized');
     expect(
@@ -100,7 +104,7 @@ describe('RiskThresholdRow', () => {
     });
 
     const maxInput = container.querySelector(
-      '[aria-label="SingleStockConcentration-max"]'
+      '[aria-label="Single stock concentration Warning max"]'
     ) as HTMLInputElement;
     const nativeSetter = Object.getOwnPropertyDescriptor(
       HTMLInputElement.prototype,
@@ -197,5 +201,34 @@ describe('RiskThresholdRow', () => {
       redMax: '25',
       redMin: ''
     });
+  });
+
+  // Issue #361 (Wed 11/25, reported by Raniya in today's QA regression run):
+  // the Active label and the first field label used to sit in the same
+  // inline flow with no block boundary between them, rendering as
+  // "ActiveWarning max". Reverting the two wrapping <div>s around them
+  // locally reproduces that: both labels become siblings under the same
+  // parent again (confirmed).
+  it('keeps the Active toggle in its own block, separate from the threshold fields', async () => {
+    await act(async () => {
+      root.render(
+        <RiskThresholdRow
+          item={ceilingItem}
+          onReset={() => {}}
+          onSave={() => {}}
+        />
+      );
+    });
+
+    const activeLabel = container
+      .querySelector('input[type="checkbox"]')
+      ?.closest('label');
+    const firstFieldLabel = container
+      .querySelector('input[type="number"]')
+      ?.closest('label');
+
+    expect(activeLabel).not.toBeNull();
+    expect(firstFieldLabel).not.toBeNull();
+    expect(activeLabel?.parentElement).not.toBe(firstFieldLabel?.parentElement);
   });
 });
