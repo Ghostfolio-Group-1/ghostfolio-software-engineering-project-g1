@@ -116,7 +116,13 @@ describe('ChartSeriesCard', () => {
 
     await renderCard(request);
 
-    expect(container.querySelector('svg')).not.toBeNull();
+    expect(container.querySelector('svg[role="img"]')).not.toBeNull();
+    expect(
+      container.querySelector('[data-testid="chart-series-legend"]')
+    ).not.toBeNull();
+    expect(
+      container.querySelector('[data-testid="chart-series-legend-swatch"]')
+    ).not.toBeNull();
     expect(
       container.querySelector('[data-testid="chart-series-kind-label"]')
         ?.textContent
@@ -200,12 +206,17 @@ describe('ChartSeriesCard', () => {
       '/api/v1/charts/series?range=ytd&kind=cash',
       expect.any(Object)
     );
-    expect(cashButton.getAttribute('aria-pressed')).toBe('true');
     expect(
       container.querySelector('[data-testid="chart-series-kind-label"]')
         ?.textContent
     ).toBe('Showing Cash');
-    expect(container.querySelector('svg')).not.toBeNull();
+    expect(
+      container
+        .querySelector('[data-testid="chart-series-legend"]')
+        ?.getAttribute('aria-label')
+    ).toBe('Cash legend');
+    expect(cashButton.getAttribute('aria-pressed')).toBe('true');
+    expect(container.querySelector('svg[role="img"]')).not.toBeNull();
   });
 
   it('switches kind while loading and requests that series', async () => {

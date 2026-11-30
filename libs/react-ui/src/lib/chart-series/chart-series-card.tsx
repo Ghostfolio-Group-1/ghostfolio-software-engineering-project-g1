@@ -54,7 +54,6 @@ export function ChartSeriesCard({
     [kind, range]
   );
   const { data, error, reload, status } = useChartSeries(query, request);
-  const theme = useTheme();
   const seriesLabel = CHART_SERIES_KIND_LABELS[kind];
 
   return (
@@ -63,17 +62,7 @@ export function ChartSeriesCard({
       <div style={{ marginTop: px(designTokens.spacing.sm) }}>
         {status === 'ready' && data ? (
           <div>
-            {!embedded ? (
-              <p
-                data-testid="chart-series-kind-label"
-                style={{
-                  color: theme.color.textMuted,
-                  margin: `0 0 ${px(designTokens.spacing.sm)} 0`
-                }}
-              >
-                Showing {seriesLabel}
-              </p>
-            ) : null}
+            {!embedded ? <SeriesLegend label={seriesLabel} /> : null}
             <ChartWrapper
               embedded={embedded}
               points={data.points}
@@ -90,6 +79,37 @@ export function ChartSeriesCard({
           />
         )}
       </div>
+    </div>
+  );
+}
+
+function SeriesLegend({ label }: { label: string }) {
+  const theme = useTheme();
+
+  return (
+    <div
+      aria-label={`${label} legend`}
+      data-testid="chart-series-legend"
+      style={{
+        alignItems: 'center',
+        color: theme.color.textMuted,
+        display: 'flex',
+        gap: px(designTokens.spacing.xs),
+        margin: `0 0 ${px(designTokens.spacing.sm)} 0`
+      }}
+    >
+      <span
+        aria-hidden="true"
+        data-testid="chart-series-legend-swatch"
+        style={{
+          backgroundColor: theme.color.primary,
+          borderRadius: px(designTokens.borderRadius.sm),
+          display: 'inline-block',
+          height: px(designTokens.spacing.sm),
+          width: px(designTokens.spacing.md)
+        }}
+      />
+      <span data-testid="chart-series-kind-label">Showing {label}</span>
     </div>
   );
 }

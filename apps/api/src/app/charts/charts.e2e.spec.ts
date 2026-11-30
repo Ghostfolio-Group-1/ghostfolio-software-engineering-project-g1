@@ -1,5 +1,7 @@
 import { PortfolioService } from '@ghostfolio/api/app/portfolio/portfolio.service';
 import { ImpersonationService } from '@ghostfolio/api/services/impersonation/impersonation.service';
+import { MarketDataService } from '@ghostfolio/api/services/market-data/market-data.service';
+import { SymbolProfileService } from '@ghostfolio/api/services/symbol-profile/symbol-profile.service';
 import {
   E2E_NO_LOGIN,
   E2E_NO_SCOPES,
@@ -19,6 +21,7 @@ import request from 'supertest';
 
 import { ChartsApi } from './charts-api';
 import { ChartsController } from './charts.controller';
+import { benchmarkComparisonResponseSchema } from './contracts/benchmark-comparison.schema';
 import {
   chartSeriesResponseSchema,
   chartsErrorResponseSchema
@@ -50,7 +53,12 @@ describe('GET /api/v1/charts/series (end to end)', () => {
           providers: [
             ChartsApi,
             { provide: ImpersonationService, useValue: {} },
-            { provide: PortfolioService, useValue: { getPerformance } }
+            { provide: MarketDataService, useValue: { getRange: jest.fn() } },
+            { provide: PortfolioService, useValue: { getPerformance } },
+            {
+              provide: SymbolProfileService,
+              useValue: { getSymbolProfiles: jest.fn() }
+            }
           ]
         }),
         { baseCurrency: FIXTURE_BASE_CURRENCY, userId: FIXTURE_USER_ID }
@@ -206,6 +214,205 @@ describe('GET /api/v1/charts/series (end to end)', () => {
   });
 });
 
+describe('GET /api/v1/charts/benchmark-comparison (end to end)', () => {
+  const ajv = new Ajv({ allErrors: true });
+  const validateResponse = ajv.compile(benchmarkComparisonResponseSchema);
+  const validateError = ajv.compile(chartsErrorResponseSchema);
+  const getPerformance = jest.fn();
+  const getRange = jest.fn();
+  const getSymbolProfiles = jest.fn();
+
+  // Indexed from Ghostfolio performance, not netWorth, so a deposit with 0%
+  // performance stays flat against the benchmark.
+  const benchmarkPerformanceHistory = [
+    {
+      date: '2026-01-05',
+      netPerformanceInPercentageWithCurrencyEffect: 0,
+      netWorth: 3000
+    },
+    {
+      date: '2026-02-02',
+      netPerformanceInPercentageWithCurrencyEffect: 0.1,
+      netWorth: 3950
+    },
+    {
+      date: '2026-03-02',
+      netPerformanceInPercentageWithCurrencyEffect: 0.12,
+      netWorth: 3970
+    },
+    {
+      date: '2026-04-01',
+      netPerformanceInPercentageWithCurrencyEffect: 0.2,
+      netWorth: 4100
+    }
+  ];
+
+  let app: INestApplication;
+
+  beforeAll(async () => {
+    app = await createE2eApp(
+      withE2eUser(
+        Test.createTestingModule({
+          controllers: [ChartsController],
+          providers: [
+            ChartsApi,
+            { provide: ImpersonationService, useValue: {} },
+            { provide: MarketDataService, useValue: { getRange } },
+            { provide: PortfolioService, useValue: { getPerformance } },
+            {
+              provide: SymbolProfileService,
+              useValue: { getSymbolProfiles }
+            }
+          ]
+        }),
+        { baseCurrency: FIXTURE_BASE_CURRENCY, userId: FIXTURE_USER_ID }
+      )
+    );
+  });
+
+  afterAll(async () => {
+    await app.close();
+  });
+
+  beforeEach(() => {
+    getPerformance.mockReset();
+    getRange.mockReset();
+    getSymbolProfiles.mockReset();
+    getPerformance.mockResolvedValue({
+      chart: benchmarkPerformanceHistory,
+      dateOfFirstActivity: new Date(2026, 0, 5)
+    });
+    getSymbolProfiles.mockResolvedValue([
+      { dataSource: 'YAHOO', symbol: 'SPY' }
+    ]);
+    getRange.mockResolvedValue([
+      { date: new Date(2026, 0, 5), marketPrice: 100 },
+      { date: new Date(2026, 1, 2), marketPrice: 110 },
+      { date: new Date(2026, 2, 2), marketPrice: 120 },
+      { date: new Date(2026, 3, 1), marketPrice: 130 }
+    ]);
+  });
+
+  it('returns the fixture portfolio indexed against SPY in the contract shape', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/api/v1/charts/benchmark-comparison')
+      .query({
+        benchmark: 'SPY',
+        endDate: '2026-04-01',
+        startDate: '2026-01-05'
+      })
+      .expect(200);
+
+    validateResponse(response.body);
+
+    expect(validateResponse.errors ?? []).toEqual([]);
+    expect(getPerformance).toHaveBeenCalledWith({
+      dateRange: 'max',
+      userId: FIXTURE_USER_ID
+    });
+    expect(response.body.data).toEqual({
+      benchmarkAvailableFrom: '2026-01-05',
+      benchmarkSymbol: 'SPY',
+      endDate: '2026-04-01',
+      granularity: 'daily',
+      startDate: '2026-01-05',
+      points: [
+        {
+          date: '2026-01-05',
+          portfolioReturn: 100,
+          benchmarkReturn: 100
+        },
+        {
+          date: '2026-02-02',
+          portfolioReturn: ((1 + 0.1) / (1 + 0)) * 100,
+          benchmarkReturn: (110 / 100) * 100
+        },
+        {
+          date: '2026-03-02',
+          portfolioReturn: ((1 + 0.12) / (1 + 0)) * 100,
+          benchmarkReturn: (120 / 100) * 100
+        },
+        {
+          date: '2026-04-01',
+          portfolioReturn: ((1 + 0.2) / (1 + 0)) * 100,
+          benchmarkReturn: (130 / 100) * 100
+        }
+      ]
+    });
+  });
+
+  it('clamps the comparison when the benchmark starts after the requested range', async () => {
+    getRange.mockResolvedValue([
+      { date: new Date(2026, 2, 2), marketPrice: 120 },
+      { date: new Date(2026, 3, 1), marketPrice: 132 }
+    ]);
+
+    const response = await request(app.getHttpServer())
+      .get('/api/v1/charts/benchmark-comparison')
+      .query({
+        benchmark: 'SPY',
+        endDate: '2026-04-01',
+        startDate: '2026-01-05'
+      })
+      .expect(200);
+
+    expect(response.body.data.benchmarkAvailableFrom).toBe('2026-03-02');
+    expect(response.body.data.startDate).toBe('2026-03-02');
+    expect(response.body.data.points).toEqual([
+      {
+        date: '2026-03-02',
+        portfolioReturn: 100,
+        benchmarkReturn: 100
+      },
+      {
+        date: '2026-04-01',
+        portfolioReturn: ((1 + 0.2) / (1 + 0.12)) * 100,
+        benchmarkReturn: (132 / 120) * 100
+      }
+    ]);
+  });
+
+  it('returns 400 CHARTS_INVALID_QUERY when benchmark is missing', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/api/v1/charts/benchmark-comparison')
+      .query({ endDate: '2026-04-01', startDate: '2026-01-05' })
+      .expect(400);
+
+    expect(validateError(response.body)).toBe(true);
+    expect(response.body.error.code).toBe('CHARTS_INVALID_QUERY');
+  });
+
+  it('returns 404 CHARTS_BENCHMARK_NOT_FOUND for an unknown symbol', async () => {
+    getSymbolProfiles.mockResolvedValue([]);
+
+    const response = await request(app.getHttpServer())
+      .get('/api/v1/charts/benchmark-comparison')
+      .query({
+        benchmark: 'MISSING',
+        endDate: '2026-04-01',
+        startDate: '2026-01-05'
+      })
+      .expect(404);
+
+    expect(validateError(response.body)).toBe(true);
+    expect(response.body.error.code).toBe('CHARTS_BENCHMARK_NOT_FOUND');
+  });
+
+  it('returns 403 when the user lacks the portfolio:read scope', async () => {
+    await request(app.getHttpServer())
+      .get('/api/v1/charts/benchmark-comparison')
+      .query({
+        benchmark: 'SPY',
+        endDate: '2026-04-01',
+        startDate: '2026-01-05'
+      })
+      .set(E2E_NO_SCOPES)
+      .expect(403);
+
+    expect(getPerformance).not.toHaveBeenCalled();
+  });
+});
+
 describe('GET /api/v1/charts/drawdown (end to end)', () => {
   const ajv = new Ajv({ allErrors: true });
   const validateResponse = ajv.compile(drawdownResponseSchema);
@@ -222,7 +429,12 @@ describe('GET /api/v1/charts/drawdown (end to end)', () => {
           providers: [
             ChartsApi,
             { provide: ImpersonationService, useValue: {} },
-            { provide: PortfolioService, useValue: { getPerformance } }
+            { provide: MarketDataService, useValue: { getRange: jest.fn() } },
+            { provide: PortfolioService, useValue: { getPerformance } },
+            {
+              provide: SymbolProfileService,
+              useValue: { getSymbolProfiles: jest.fn() }
+            }
           ]
         }),
         { baseCurrency: FIXTURE_BASE_CURRENCY, userId: FIXTURE_USER_ID }
