@@ -131,19 +131,42 @@ Direct attendance was not filed for every day. Entries below are GitHub-reconstr
   - `project-docs/iteration-3/scrum-meetings-summary.md`
   - This notes file (Week 4 filled)
   - Ensure usability checklist path referenced by QA log exists on the docs branch
-- Next: push docs PR; chase #338 / #364 CI + review; refresh notes after Sprint Review (Dec 3).
+- Next: chase #338; refresh notes after Sprint Review (Dec 3).
+
+### 2026-11-30 — Sunday (late merges)
+
+**Arthur — Charts**
+
+- #364 merged: drawdown is under Overview, and the browser journey is on main. Late, after the November 25 freeze.
+- #246 merged: `GET /api/v1/charts/benchmark-comparison` is on main. Overview still has no benchmark control.
+- #368 merged: Charts report draft and this Scrum set.
+
+**Scrum Master:** Record both merges as late. Do not close #356. The waterfall half is still unmounted.
+
+### 2026-12-01 — Monday (demo script and evidence)
+
+**Attendance:** not recorded.
+
+**Arthur — Charts / Scrum Master**
+
+- Demo script, PR list, review list, CI extract, and recording log under `project-docs/iteration-3/evidence/`.
+- Report and this summary refreshed against `1eb85899f`.
+- The five-minute video is not in the repository. Arthur records it and sends it to Raniya. The log says what the take has to show and what it must not claim.
 
 ---
 
-## Open Charts tracker (as of Nov 27 draft)
+## Open Charts tracker (as of December 1)
 
-| Item                            | State                                     |
-| ------------------------------- | ----------------------------------------- |
-| #338 keyboard / contrast        | PR open                                   |
-| #353 Overview clip              | Addressed with #295; confirm C-01 re-test |
-| #356 drawdown + waterfall mount | Drawdown via #364; waterfall still open   |
-| #364 integration + browser E2E  | PR open, late                             |
-| #160 / #105 benchmark & return  | BLOCKED                                   |
-| #226 pointer readout            | Open                                      |
+| Item                            | State                                          |
+| ------------------------------- | ---------------------------------------------- |
+| #338 keyboard / contrast        | PR open                                        |
+| #353 Overview clip              | Issue open. No later C-01 retest in the QA log |
+| #356 drawdown + waterfall mount | Drawdown on Overview via #364. Waterfall open  |
+| #364 integration + browser E2E  | Merged November 30, late                       |
+| #246 benchmark route            | Merged November 30. No Overview line           |
+| #160 / #254 benchmark UI        | Still open                                     |
+| #105 return comparison          | Still open                                     |
+| #226 pointer readout            | Open                                           |
+| Five-minute recording           | Script ready. Video not in the repo            |
 
 Update this table when PRs merge or issues close.

@@ -2,7 +2,7 @@
 
 **Scrum Master:** Arthur Elly Lim  
 **Iteration:** 3 — Frontend, Visualization, Testing and Refinement  
-**Sprint window:** November 2 – December 5, 2026 (reporting draft through Week 4 / Nov 27)  
+**Sprint window:** November 2 – December 5, 2026 (Week 4 record, refreshed December 1 against `1eb85899f`)  
 **Handover source:** `project-docs/iteration-2/retrospective-summary.md` (Iteration 3 Scrum Master = Arthur)
 
 ## 1. Scrum Process
@@ -56,12 +56,12 @@ Earlier weekday detail lives in `project-docs/iteration-3/daily-log/` (Sesha-foc
 
 ### 4.1 Planned checkpoints
 
-| Date              | Plan item                                  | Evidence used                                            |
-| ----------------- | ------------------------------------------ | -------------------------------------------------------- |
-| Mon Nov 23        | Module usability checklists (each owner)   | Risk #336, Tax #339, Charts checklist path (#338)        |
-| Mon–Tue Nov 23–24 | QA pass parts 1–2                          | QA log PRs #345 / #358                                   |
-| Wed Nov 25        | Regression run before 6 PM freeze          | QA log “Regression run”; #342 / #295                     |
-| Thu–Fri Nov 26–27 | Late merges only with Scrum approval; docs | Open Charts #338, #364; Tax report #367; this docs draft |
+| Date              | Plan item                                  | Evidence used                                                   |
+| ----------------- | ------------------------------------------ | --------------------------------------------------------------- |
+| Mon Nov 23        | Module usability checklists (each owner)   | Risk #336, Tax #339, Charts checklist path (#338)               |
+| Mon–Tue Nov 23–24 | QA pass parts 1–2                          | QA log PRs #345 / #358                                          |
+| Wed Nov 25        | Regression run before 6 PM freeze          | QA log “Regression run”; #342 / #295                            |
+| Thu–Fri Nov 26–27 | Late merges only with Scrum approval; docs | Charts draft #368; Tax report #367; #364 still open that Friday |
 
 ### 4.2 Charts work logged this week
 
@@ -71,7 +71,7 @@ The Charts owner’s Week 4 titles (as shipped or opened):
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | Polish chart interactions; fix QA bugs logged today | Focus ring, named groups, chart-mark / waterfall text contrast; checklist + component regressions          | #338                                                  |
 | Fix Charts QA bugs; add a regression test for each  | Empty-day-before-first-buy = 0 (+ tests); four-state chart views; live journey                             | #334, #313/#363, #327                                 |
-| Last Charts bug fixes; Week 4 Scrum notes           | Overview layout/`embedded` via #295; drawdown mount + browser E2E; authToken / response-body E2E hardening | #295, #353, #356, #364                                |
+| Last Charts bug fixes; Week 4 Scrum notes           | Overview layout/`embedded` via #295; drawdown mount + browser E2E; authToken / response-body E2E hardening | #295, #353, #356, #364 (merged Nov 30, late)          |
 | Docs only: Charts section + Scrum summary           | This documentation set                                                                                     | charts-report-section.md + this file + scrum-notes.md |
 
 ### 4.3 Cross-feature freeze snapshot (from QA log)
@@ -79,11 +79,11 @@ The Charts owner’s Week 4 titles (as shipped or opened):
 At the Wed Nov 25 freeze readout:
 
 - C-06 dark theme: **PASS** after #342 / #295.
-- C-01, C-05, C-07: still open or PR-open for Arthur (#353, #338, #356).
-- C-08 benchmark: **BLOCKED** on #160 / #105.
+- C-01, C-05, C-07: still open or PR-open for Arthur at the freeze readout (#353, #338, #356).
+- C-08 benchmark: **BLOCKED** on #160 / #105 at that readout. The benchmark GET later landed in #246. The Overview line did not.
 - Risk R-07 / R-04: closed. Tax T-07: merged late (#349). Dashboard D-02 / D-07 / X-02: still open for Raniya (shared with feature owners where noted).
 
-Work merged after 6 PM Nov 25 must be recorded as **late** (Charts #364 explicitly).
+Work merged after 6 PM Nov 25 must be recorded as **late**. #364 merged November 30 and is late. #246 merged the same evening.
 
 ### 4.4 Scrum Master observations (Week 4)
 
@@ -101,10 +101,10 @@ Work merged after 6 PM Nov 25 must be recorded as **late** (Charts #364 explicit
 
 **Next actions into final week**
 
-1. Land or close #338 and #364 with reviewer + CI.
-2. Leave #356 open until waterfall is mounted **or** split waterfall into its own issue.
-3. Refresh this summary after December 3 Sprint Review.
-4. Do not claim benchmark/return/waterfall HTTP as done on `main`.
+1. #364 is merged. #338 is still open.
+2. Leave #356 open until waterfall is mounted, or split waterfall into its own issue.
+3. Refresh this summary after the December 3 Sprint Review.
+4. Do not claim return comparison or waterfall HTTP as done on `main`. The benchmark GET is done. The benchmark line on Overview is not.
 
 ---
 
@@ -129,4 +129,22 @@ Live note template and Week 4 day stubs: `project-docs/iteration-3/scrum-notes.m
 
 Iteration 3 moved every feature into React hosts with multi-layer tests and a coordinated Nov 23–25 QA window. Arthur served as Scrum Master while finishing Charts UI, tests, polish, and freeze follow-ups.
 
-Week 4 closed the manual QA window, fixed several Charts defects with regression tests, left benchmark/return/waterfall honestly blocked or partial, and produced the Charts final-report section plus this Scrum summary for the December submission package.
+Week 4 closed the manual QA window and fixed several Charts defects with regression tests. On November 30, #364 put drawdown on Overview and #246 added the benchmark comparison route. Return comparison, the waterfall route, the keyboard ring, and a confirmed C-01 retest were still open on December 1.
+
+The December 1 Charts demo script, recording log, PR list, review list, and CI log extract are in `project-docs/iteration-3/evidence/`. The video itself is not in the repository.
+
+## 7. November 30 – December 1
+
+GitHub-reconstructed. Attendance was not written down.
+
+| Item                                                     | State on December 1                                                        |
+| -------------------------------------------------------- | -------------------------------------------------------------------------- |
+| #364 drawdown mount and browser E2E                      | Merged November 30, after the freeze                                       |
+| #246 benchmark comparison route and series legend        | Merged November 30. No Overview benchmark control                          |
+| #368 Charts report draft and this summary                | Merged November 30. Report revised December 1 in the follow-up docs change |
+| #338 keyboard ring                                       | Still open                                                                 |
+| #353 Overview clip                                       | Still open. No new manual retest in the QA log                             |
+| #356 waterfall                                           | Still open. Drawdown half is on Overview                                   |
+| #105 return comparison, #226 pointer readout, #160, #254 | Still open                                                                 |
+| CI on `1eb85899f`                                        | Six application jobs passed. Extract Locales run 46537110607 failed        |
+| Five-minute recording                                    | Script written. Video not recorded in the repository                       |
