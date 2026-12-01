@@ -1,18 +1,23 @@
 # Risk — demo recording log
 
 Tue Dec 1 task (Iteration 3 Sprint Plan Rev2, Phase D; QA Execution Plan Rev2 A1): record the
-Risk demo segment. Done ahead of schedule on Nov 30 at the user's request.
+Risk demo segment. This log documents the readiness check and dry run, completed a day ahead of
+schedule on Mon Nov 30 at the user's request. The actual screen recording is a separate, still
+outstanding step — see "Outstanding" below; nothing in this log should be read as that recording
+having happened.
 
 ## What this covers, and what it doesn't
 
 This log is a **readiness check and dry run** of `risk-demo-script.md`, not a video file: capturing
 actual screen-recording footage needs a person at a keyboard running screen-capture software
-against the live demo environment, which this agent cannot do. Recording the actual segment is
-still outstanding and needs a human to run it. What follows is what an agent can responsibly do
-ahead of that: re-verify, against live GitHub/CI state, that every factual claim the script makes
-is still true today, so the recording session itself is just execution, not discovery.
+against the live demo environment, which this agent cannot do. Recording the actual segment, and
+rehearsing it live end-to-end, are both still outstanding and need a human to run them. What
+follows is what an agent can responsibly do ahead of that: re-verify, against live GitHub/CI
+state, that every factual claim the script makes is still true today, so the recording session
+itself is execution of an already-rehearsed-on-paper script, not discovery — it is not a
+substitute for an actual live rehearsal or the recording itself.
 
-## Dry-run verification (2026-11-30/12-01, against live GitHub/CI state)
+## Dry-run verification (2026-11-30, against live GitHub/CI state)
 
 - Script file: `project-docs/iteration-3/evidence/risk-demo-script.md`, last updated Nov 29 (PR
   #374, addressing Tharun's review).
@@ -40,6 +45,7 @@ recording.
 
 ## Outstanding
 
+- An actual live rehearsal of the script end-to-end: not done.
 - Actual screen capture of the 5-minute segment: not done, needs a person.
 - Once recorded, update this log with the recording's date, duration and file location, per the
   Sprint Plan's Phase D stitching step (Raniya merges the four segments on Dec 2).

@@ -2,11 +2,13 @@
 
 Owner: Sesha Siva Sankar. Drafted Fri Nov 27, 2026 per Iteration 3 Sprint Plan Rev2 Section 5
 (Fri Nov 27 row) and QA Execution Plan Rev2 Part A1, from merged PRs and the QA log. **Final
-check against merged PRs/issues done Dec 1** (Sprint Plan Section 7; done ahead of schedule on
-Nov 30 at the user's request): re-checked every PR and issue number below against live GitHub
-state and confirmed main is still green (`Build code` and `Demo environment` both passed on the
-latest main commit, `d674057d`); nothing Risk-related has merged since the Nov 28 #372 merge, so
-no content below changed as a result of this check.
+check against merged PRs/issues performed Mon Nov 30** (Sprint Plan Section 7 scheduled this
+for Dec 1; done a day ahead at the user's request): re-checked every PR and issue number below
+against live GitHub state and confirmed main is still green (`Build code` and `Demo environment`
+both passed on the latest main commit, `d674057d`). No additional Risk production-code changes
+have merged since the Nov 28 #372 merge; #374 (documentation-only: demo script and PR/review/test
+evidence updates) merged Nov 29 and is already reflected in the evidence files it touched, so no
+further content below changed as a result of this check.
 
 All test counts and coverage figures below are copied from CI, not written from memory:
 
