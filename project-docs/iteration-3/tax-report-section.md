@@ -6,6 +6,9 @@
 - **Iteration:** 3 — Frontend, Visualization, Testing and Refinement
 - **Initial draft:** November 26, 2026
 - **Revised draft:** November 27, 2026
+- **Final report revision:** December 1, 2026
+- **December 1 source and CI baseline:** `1eb85899f`
+- **Finalization tracking issue:** #381
 - **Repository baseline:** `3b1179fe1` (main, after PR #362)
 - **Issue:** #366
 
@@ -436,6 +439,54 @@ These checks remain blocked rather than being counted as passed. The separate Ta
 
 **Supporting evidence:** [November 23 Tax QA checklist](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/blob/3b1179fe1/docs/testing/tax/2026-11-23-tax-qa.md), [shared QA log](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/blob/3b1179fe1/docs/testing/qa-log.md), and [Issue #337](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/issues/337).
 
+#### November 30 Preliminary Live Verification
+
+A synthetic USD portfolio containing five purchases, three disposals
+and three dividend activities was created through live application APIs.
+
+The following numerical results were verified:
+
+| Metric                        |        FIFO | Average Cost |
+| ----------------------------- | ----------: | -----------: |
+| Gross disposal proceeds (USD) |        3460 |         3460 |
+| Disposal cost basis (USD)     |        2530 |         2740 |
+| Realized gains (USD)          |         930 |          720 |
+| Disposal fees (USD)           |           0 |            0 |
+| Gross dividend income (USD)   |          70 |           70 |
+| Total withholding             | Unavailable |  Unavailable |
+| Total net dividends           | Unavailable |  Unavailable |
+
+The FIFO tax-lot endpoint returned five acquisition lots, including
+one fully consumed lot and four lots with remaining quantities.
+
+Preliminary browser verification confirmed that the closed lot
+appeared when the All lots filter was selected. Exact browser row
+counts were not independently confirmed. This provides additional
+evidence for TAX-QA-03 without replacing its historical partial status.
+
+The three dividend records demonstrated known withholding of USD 3,
+explicitly zero withholding and unknown withholding.
+
+Both yearly-summary methods returned an incomplete-data warning
+because one dividend had unknown withholding. The unavailable
+aggregate withholding and net dividend amounts were therefore
+expected results rather than calculation failures.
+
+Nine preliminary screenshots were retained locally. Browser
+observations covered all four primary Tax views, including both
+realized-gain calculation methods and the FIFO yearly summary.
+
+The Average Cost yearly summary was verified through the API,
+but its separate browser verification remains pending.
+
+These observations were obtained using the November 18 Docker
+image `14ce62131c80`, whose exact source commit was not established.
+They do not constitute manual verification of the December 1 main
+baseline or the latest monetary-formatting and Overview fixes.
+
+Detailed numerical results and recording readiness are documented
+in the [Tax demonstration verification log](evidence/tax-demo-recording-log.md).
+
 ### 8.7 Continuous Integration Verification — November 26 Snapshot
 
 Following the November 25 bug-fix freeze, main commit `5d6e4b00f` was verified on November 26, 2026. The figures in this subsection refer to that historical CI snapshot, not to later main commits.
@@ -513,6 +564,42 @@ The previously reported test counts and coverage statistics remain attributed to
 - [Demo Environment — Run #45935650134](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/45935650134)
 - [Extract Locales — Run #45935650176](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/45935650176)
 - [Daily PR Fallback — Run #45942019733](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/45942019733)
+
+#### December 1 Baseline Update
+
+On December 1, 2026, the local source worktree was synchronized
+with main commit `1eb85899f`.
+
+The associated GitHub Actions results were independently checked.
+
+| Workflow or check      | Result |
+| ---------------------- | ------ |
+| Application build      | PASS   |
+| Unit tests             | PASS   |
+| Component tests        | PASS   |
+| Lint and format        | PASS   |
+| Live integration tests | PASS   |
+| Browser E2E tests      | PASS   |
+| Daily PR fallback      | PASS   |
+| Extract locales        | FAIL   |
+
+All six core build and testing jobs passed.
+
+The Extract Locales job failed because GitHub Actions was not
+permitted to create or approve pull requests. The failure was
+confirmed in job `142265878037` and is separate from application
+build and testing results.
+
+Historical test counts and coverage measurements remain attributed
+to their original commits. No new local regression suite or coverage
+measurement was performed on December 1 during documentation preparation.
+
+**Supporting CI evidence:**
+
+- [Build Code - Run 46537110590](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46537110590)
+- [Demo Environment - Run 46537110610](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46537110610)
+- [Extract Locales - Failed job](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46537110607/job/142265878037)
+- [Daily PR Fallback - Run 46637136669](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46637136669)
 
 ### 8.8 Code Coverage Analysis
 
@@ -635,14 +722,14 @@ For these reasons, coverage results are considered alongside numerical assertion
 
 Development was tracked through GitHub issues, feature branches, pull requests and automated CI workflows.
 
-My contributions across the three iterations consisted of 50 authored and merged pull requests according to the November 26 contribution inventory.
+My contributions across the three iterations consisted of 52 authored and merged pull requests according to the December 1 contribution audit.
 
 | Iteration                               | Authored and merged PRs |
 | --------------------------------------- | ----------------------: |
 | Iteration 1 — Design and Data Modelling |                      11 |
 | Iteration 2 — Backend Development       |                      21 |
-| Iteration 3 — Frontend and QA           |                      18 |
-| **Total**                               |                  **50** |
+| Iteration 3 — Frontend and QA           |                      20 |
+| **Total**                               |                  **52** |
 
 These figures exclude pull requests authored by other team members that I reviewed or helped merge.
 
@@ -652,7 +739,7 @@ Peer review helped identify issues relating to financial calculations, documenta
 
 AI-assisted development was used to support implementation, debugging, test preparation and documentation. Generated changes were reviewed and validated through the applicable development and testing processes.
 
-The final GitHub collaboration statistics should be reconciled against the team audit before submission.
+The December 1 contribution inventory will be reconciled against the final team audit during the December 2-4 report verification period.
 
 ### 9.1 Scrum Master Responsibilities During Iteration 2
 
@@ -759,11 +846,25 @@ This review demonstrates the importance of verifying implementation scope, numer
 
 ### 9.3 GitHub Collaboration Evidence
 
-The November 26 contribution audit identified 50 pull requests authored by me and merged across the three development iterations.
+The December 1 contribution audit identified 52 pull requests authored
+by me and merged across the three development iterations, including
+the final report draft in PR #367 and demonstration evidence in PR #376.
 
-A separate GitHub reviewer search returned 58 pull requests associated with my reviewer identity.
+A separate GitHub reviewer search returned 61 distinct pull requests.
+Two self-authored PRs, #98 and #104, were excluded, leaving 59 distinct
+pull requests authored by other contributors.
 
-These two figures represent different forms of contribution and should not be added together as a count of unique development tasks. The reviewer-search result counts returned pull requests, not individual review submissions or approvals. Some returned PRs may overlap with the authored inventory.
+These figures represent different forms of contribution and should
+not be added together as a count of unique development tasks.
+The reviewer inventory counts distinct teammate pull requests,
+not individual review submissions or approvals.
+
+The November 29 evidence inventories remain available as historical
+snapshots:
+
+- [Authored PR inventory](evidence/tax-pr-list.md)
+- [Peer-review inventory](evidence/tax-review-list.md)
+- [Automated testing evidence](evidence/tax-test-output.md)
 
 The detailed review history demonstrates that my peer-review contributions included identifying calculation defects, requesting regression tests, improving API contract alignment and verifying corrective changes.
 
@@ -814,6 +915,31 @@ Average Cost acquisition lots are not available through the current tax-lot endp
 
 These limitations are recorded to distinguish implemented functionality from planned or partially completed functionality.
 
+### Shared Activity and Portfolio Improvements
+
+Arthur's PR #294 introduced withholding-tax entry and editing in
+the shared Activities interface, withholding-column sorting and
+save-error handling.
+
+This complements the Tax backend dividend records and React
+Dividend Withholding view. It is a cross-module contribution,
+not part of my individually authored Tax implementation.
+
+During November 30 synthetic-data preparation, a bulk-import dry
+run did not preserve supplied withholding amounts. Dividend
+activities were created separately through the activity API.
+
+The merge of PR #294 does not establish that this separate
+bulk-import behavior has been corrected.
+
+PR #293 introduced carry-forward handling for missing end-date
+market prices. This may improve portfolio valuation when earlier
+market prices are available.
+
+Both changes are included in the December 1 source baseline,
+but their behavior has not been manually retested in the local
+demonstration environment.
+
 Formal story-level acceptance will be updated following the December 3 Sprint Review.
 
 ### Local Environment Limitation
@@ -824,7 +950,31 @@ The build was interrupted by a Docker build-server communication failure. Subseq
 
 The existing database volume, previous Docker image and report documentation were preserved. No production code changes were made in response to the environmental failure.
 
-The successful GitHub Actions build, unit, component, integration and end-to-end test results remain valid. Final manual verification of the monetary-formatting improvements and screenshot collection remain pending until a verified demonstration environment is available.
+The successful GitHub Actions build, unit, component, integration
+and end-to-end test results remain valid.
+
+On November 30, the previous November 18 Docker image was used
+successfully for live synthetic-portfolio verification and
+preliminary screenshot collection.
+
+On December 1, all three demonstration containers were healthy,
+and the API health endpoint returned HTTP 200 OK.
+
+The original application image was retained through a backup
+tag. A separate PostgreSQL database archive was created and its
+table of contents was verified. A complete restoration test
+was not performed.
+
+A fresh local rebuild was deferred because of limited available
+system memory and the previous build interruption.
+
+Current-build manual verification of the monetary-formatting
+improvements, final visual QA, timed rehearsal, recording and
+delivery remain pending.
+
+The [demonstration script](evidence/tax-demo-script.md) and
+[recording verification log](evidence/tax-demo-recording-log.md)
+document the current preparation status under Issue #381.
 
 ## 11. Conclusion
 
