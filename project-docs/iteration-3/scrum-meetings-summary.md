@@ -81,9 +81,38 @@ At the Wed Nov 25 freeze readout:
 - C-06 dark theme: **PASS** after #342 / #295.
 - C-01, C-05, C-07: still open or PR-open for Arthur at the freeze readout (#353, #338, #356).
 - C-08 benchmark: **BLOCKED** on #160 / #105 at that readout. The benchmark GET later landed in #246. The Overview line did not.
-- Risk R-07 / R-04: closed. Tax T-07: merged late (#349). Dashboard D-02 / D-07 / X-02: still open for Raniya (shared with feature owners where noted).
+- Risk R-07 / R-04: closed. Tax T-07: #349 merged at 4:07 PM CT on Nov 25, before the 6 PM freeze. It merged after the regression run. That is not a late merge. The QA log does not record a manual retest of that fix. Dashboard D-02 / D-07 / X-02: still open for Raniya (shared with feature owners where noted).
 
-Work merged after 6 PM Nov 25 must be recorded as **late**. #364 merged November 30 and is late. #246 merged the same evening.
+Work merged after 6:00 PM CT on Nov 25 is **late**. Times below are Chicago time, taken from the merge timestamps on main.
+
+| When (CT)        | PR   | What landed                                                           |
+| ---------------- | ---- | --------------------------------------------------------------------- |
+| Nov 25, 7:02 PM  | #363 | Chart view tests                                                      |
+| Nov 25, 7:03 PM  | #313 | Chart view tests                                                      |
+| Nov 25, 7:04 PM  | #295 | Production: Overview host and OS theme. Merged by Raniya              |
+| Nov 25, 7:09 PM  | #346 | Daily PR / Week 3 test report                                         |
+| Nov 25, 7:33 PM  | #360 | Regression run and #342 regression tests                              |
+| Nov 26, 9:41 PM  | #362 | Production: Risk label spacing and cash double-count. Merged by Sesha |
+| Nov 27, 3:03 PM  | #367 | Tax report draft                                                      |
+| Nov 28, 12:26 AM | #372 | Risk report draft                                                     |
+| Nov 28, 11:40 PM | #370 | Architecture, testing, and QA report draft                            |
+| Nov 29, 3:01 PM  | #374 | Risk demo script and evidence                                         |
+| Nov 29, 8:03 PM  | #376 | Tax demo script and evidence                                          |
+| Nov 30, 5:02 PM  | #293 | Production. Freeze exception, below                                   |
+| Nov 30, 5:02 PM  | #294 | Production. Freeze exception, below                                   |
+| Nov 30, 5:07 PM  | #364 | Charts browser journey and drawdown mount                             |
+| Nov 30, 5:08 PM  | #368 | Charts report draft and this summary                                  |
+| Nov 30, 5:29 PM  | #246 | Production. Freeze exception, below                                   |
+
+#295 and #362 also change production code. They are in the late table. This note does not give them a separate exception row.
+
+**Freeze exceptions.** The Nov 25 rule does not allow production-code changes after 6:00 PM, including when a pull request already has a normal review. These three are the exceptions called out for that rule. A code-review approval is not the same thing as a freeze waiver. None of these pull requests contains a comment that records a separate freeze-exception approval.
+
+| PR   | Change                                                    | Code review on the PR              | What is not on the PR                                             |
+| ---- | --------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------- |
+| #293 | Carry forward a missing end-date price                    | Raniya approved Nov 14             | No freeze-exception approval. Arthur merged it Nov 30, 5:02 PM CT |
+| #294 | Record dividend withholding and sort unknown amounts last | Raniya approved Nov 17             | No freeze-exception approval. Arthur merged it Nov 30, 5:02 PM CT |
+| #246 | `GET /charts/benchmark-comparison`                        | Raniya approved Nov 30, 5:29 PM CT | No freeze-exception approval. Arthur merged it Nov 30, 5:29 PM CT |
 
 ### 4.4 Scrum Master observations (Week 4)
 
@@ -129,7 +158,7 @@ Live note template and Week 4 day stubs: `project-docs/iteration-3/scrum-notes.m
 
 Iteration 3 moved every feature into React hosts with multi-layer tests and a coordinated Nov 23–25 QA window. Arthur served as Scrum Master while finishing Charts UI, tests, polish, and freeze follow-ups.
 
-Week 4 closed the manual QA window and fixed several Charts defects with regression tests. On November 30, #364 put drawdown on Overview and #246 added the benchmark comparison route. Return comparison, the waterfall route, the keyboard ring, and a confirmed C-01 retest were still open on December 1.
+Week 4 closed the manual QA window and fixed several Charts defects with regression tests. On November 30, #364 put drawdown on Overview. #246 added the benchmark comparison route and is recorded as a freeze exception in section 4.3. Return comparison, the waterfall route, the keyboard ring, and a confirmed C-01 retest were still open on December 1. The five-minute recording uses `DEMO_SHA` and `demo-risk-concentrated`.
 
 The December 1 Charts demo script, recording log, PR list, review list, and CI log extract are in `project-docs/iteration-3/evidence/`. The video itself is not in the repository.
 
@@ -137,14 +166,14 @@ The December 1 Charts demo script, recording log, PR list, review list, and CI l
 
 GitHub-reconstructed. Attendance was not written down.
 
-| Item                                                     | State on December 1                                                        |
-| -------------------------------------------------------- | -------------------------------------------------------------------------- |
-| #364 drawdown mount and browser E2E                      | Merged November 30, after the freeze                                       |
-| #246 benchmark comparison route and series legend        | Merged November 30. No Overview benchmark control                          |
-| #368 Charts report draft and this summary                | Merged November 30. Report revised December 1 in the follow-up docs change |
-| #338 keyboard ring                                       | Still open                                                                 |
-| #353 Overview clip                                       | Still open. No new manual retest in the QA log                             |
-| #356 waterfall                                           | Still open. Drawdown half is on Overview                                   |
-| #105 return comparison, #226 pointer readout, #160, #254 | Still open                                                                 |
-| CI on `1eb85899f`                                        | Six application jobs passed. Extract Locales run 46537110607 failed        |
-| Five-minute recording                                    | Script written. Video not recorded in the repository                       |
+| Item                                                     | State on December 1                                                                            |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| #364 drawdown mount and browser E2E                      | Merged November 30, 5:07 PM CT. Late. See the list in section 4.3                              |
+| #246 benchmark comparison route and series legend        | Merged November 30, 5:29 PM CT. Freeze exception in section 4.3. No Overview benchmark control |
+| #368 Charts report draft and this summary                | Merged November 30. Report revised December 1 in the follow-up docs change                     |
+| #338 keyboard ring                                       | Still open                                                                                     |
+| #353 Overview clip                                       | Still open. No new manual retest in the QA log                                                 |
+| #356 waterfall                                           | Still open. Drawdown half is on Overview                                                       |
+| #105 return comparison, #226 pointer readout, #160, #254 | Still open                                                                                     |
+| CI on `1eb85899f`                                        | Six application jobs passed. Extract Locales run 46537110607 failed                            |
+| Five-minute recording                                    | Script written. Video not recorded in the repository                                           |
