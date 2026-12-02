@@ -169,3 +169,14 @@ Every FAIL from parts 1 and 2 has a merged fix or an owned issue.
 | D-02                   | #355  | Raniya, Arthur, Sesha | OPEN                      | -                                                     |
 | X-02                   | #357  | Raniya                | OPEN                      | -                                                     |
 | D-07 (BLOCKED)         | #354  | Raniya                | OPEN                      | -                                                     |
+
+## Dec 1 re-checks (before recording)
+
+Tester: Raniya. Date: 2026-12-01. Browser: Chrome, 100 % zoom. Clean demo stack on `1eb85899f` (main after #246), the build every demo segment is recorded on.
+
+| ID    | Re-checks          | User           | Steps                                             | Expected                                                                       | Result | Note                                                                               |
+| ----- | ------------------ | -------------- | ------------------------------------------------- | ------------------------------------------------------------------------------ | ------ | ---------------------------------------------------------------------------------- |
+| RC-01 | C-01 (#353)        | `concentrated` | Open Overview at 100 % zoom                       | Range and series buttons and the chart title visible without zooming           | PASS   | buttons and title visible at 100% zoom; #353 can close                             |
+| RC-02 | C-07 (#356, #364)  | `concentrated` | Scroll below the Overview chart                   | Drawdown card visible with a max-drawdown value; waterfall still absent (#356) | PASS   | drawdown card with max drawdown under the chart; waterfall still absent (#356)     |
+| RC-03 | R-09 / D-09 (#342) | `concentrated` | macOS Dark, reload `/en/dashboard` and `/en/risk` | React cards follow the dark theme                                              | PASS   | React cards dark on dashboard and risk                                             |
+| RC-04 | C-05 (#338)        | `concentrated` | Tab to the Overview range buttons                 | Focus ring visible (expected still FAIL: #338 open)                            | PASS   | Chrome default ring; #338 not in this build; C-05 failed in Safari, keep #338 open |
