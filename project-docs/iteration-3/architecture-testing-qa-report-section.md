@@ -135,3 +135,44 @@ With Redis stopped, the Dashboard stayed on "Loading…" for more than 20 second
 - Layout: the Overview chart is reachable at normal zoom (#295).
 - Theming: React screens follow the system dark mode (#342).
 - Open for the next iteration: one definition of portfolio total (#355), request timeouts (#357), dashboard card links (#354), the waterfall chart (#356), and the benchmark and return comparisons (#160, #105).
+
+### 3.6 Evidence links (Dec 1)
+
+All on the demo build `1eb85899f` (main after #246), the commit every demo segment is recorded on.
+
+| Evidence                                  | Link                                                                                                                                                                                                                                                                                                                        |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Build code (lint, unit, component, build) | [run 46537110590](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46537110590): Unit tests job 1,589 passed, 1 skipped (sum of the per-project Jest summaries 213 + 6 + 494 + 42 + 834; the 494 react-ui specs also run alone in the Component tests job)                     |
+| Demo environment (integration, E2E)       | [run 46537110610](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46537110610): Integration tests job: `demo-smoke.sh` checks 8 API routes (script step, not Jest) and the Jest harness passes 14; E2E tests job 15 passed (includes the 3 `route-smoke.spec.ts` page checks) |
+| Regression run (Nov 25)                   | [Build code 45680046804](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/45680046804), [Demo environment 45680046633](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/45680046633)                                              |
+| Manual QA log                             | [docs/testing/qa-log.md](../../docs/testing/qa-log.md) (parts 1 and 2, regression run, Dec 1 re-checks)                                                                                                                                                                                                                     |
+| Week 3 test report                        | [docs/testing/week3-test-report.md](../../docs/testing/week3-test-report.md)                                                                                                                                                                                                                                                |
+| Dashboard tests                           | `apps/api/src/app/dashboard/*.spec.ts`, `libs/react-ui/src/lib/dashboard-page/*.spec.tsx`, `libs/react-ui/integration/dashboard-flow.integration.tsx`, `e2e/tests/dashboard.spec.ts`                                                                                                                                        |
+| Shared contract tests                     | `apps/api/src/app/api-error-codes.spec.ts` (error-code prefixes per feature), `libs/react-ui/src/lib/data/*.spec.ts*` (envelope handling)                                                                                                                                                                                   |
+| Smoke script                              | `scripts/demo-smoke.sh`                                                                                                                                                                                                                                                                                                     |
+
+## 4. Unified Dashboard
+
+**Owner:** Raniya. **Route:** `GET /api/v1/dashboard/overview`. **Page:** `/en/dashboard`.
+
+### 4.1 What it does
+
+The Dashboard service loads Risk, Tax and Charts in parallel (`Promise.all` over three loaders that never throw) and returns one envelope with three sections. Each section is either `available` with its data, or `unavailable` with its own code (`DASHBOARD_RISK_UNAVAILABLE`, `DASHBOARD_TAX_UNAVAILABLE`, `DASHBOARD_CHARTS_UNAVAILABLE`). The response is HTTP 200 as long as the user is signed in, so one failing service never blanks the page. Charts uses a fixed one-year range on the Dashboard (`DASHBOARD_CHART_RANGE = '1y'`).
+
+The React page (`libs/react-ui/src/lib/dashboard-page/`) renders three cards (Portfolio risk, Tax, Performance) from that one request through the shared `requestApi` / `useApiData` layer. A failed section shows a notice with a Retry button that reloads the whole overview; an empty portfolio shows "No data yet" on every card.
+
+### 4.2 How it was tested
+
+| Layer       | Tests                                                                                                                                                                      |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit        | Section assembly, error codes and the one-year range (`dashboard-overview.spec.ts`, `dashboard.controller.spec.ts`)                                                        |
+| Component   | Each card in loading, empty, error and success; partial failure notice and Retry; dark theme; extreme values (`dashboard-page/*.spec.tsx`)                                 |
+| Integration | `dashboard-flow`: live API, Tax service made to throw → HTTP 200, Tax `unavailable`, Risk and Charts present (QA row D-06)                                                 |
+| E2E         | `e2e/tests/dashboard.spec.ts`: each card matches its feature page (opened by URL; clicking a card is BLOCKED, #354); Tax source down leaves Risk and Performance rendering |
+| Manual QA   | D-01 to D-10 (Nov 24): 7 pass, 2 fail (D-02 #355, D-09 #342 now fixed), 1 blocked (D-07 #354)                                                                              |
+
+### 4.3 Open at submission
+
+- **#355:** the portfolio total differs between Charts (without cash) and the Risk what-if (with cash). Needs one agreed definition across Charts, Risk and the Dashboard.
+- **#357:** with Redis stopped, the page stays on "Loading…" instead of showing sections as unavailable. Planned fix: a client timeout in `requestApi` that turns a hung request into the existing unavailable-and-Retry state.
+- **#354:** the cards do not link to their feature pages.
