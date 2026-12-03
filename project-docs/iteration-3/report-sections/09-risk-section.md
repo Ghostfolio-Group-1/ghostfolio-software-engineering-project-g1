@@ -14,10 +14,11 @@ further content below changed as a result of this check.
 re-checked every PR and issue number below again against live GitHub state. #378 (Dec 1 report
 final-check and demo-recording readiness log) merged Dec 2 (documentation-only; its content is
 already folded into this section and `risk-demo-recording-log.md`). No other Risk-related PR
-merged since. Main is green (`Build code` and `Demo environment` both passed on commit
-`9cda42445`, the #378 merge commit; `Extract locales` failed, the known pre-existing/unrelated
-workflow not tracked as a blocking check in this project). No content below changed as a result
-of this second check beyond the "Open items" update.
+merged since. The core application workflows passed on commit `9cda42445` (the #378 merge
+commit): `Build code` ([run 47007980667](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/47007980667)) and `Demo environment` ([run 47007980581](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/47007980581));
+`Extract locales` ([run 47007980434](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/47007980434)) failed, the known pre-existing/unrelated workflow not
+tracked as a blocking check in this project. No content below changed as a result of this second
+check beyond the "Open items" update.
 
 All test counts and coverage figures below are copied from CI, not written from memory:
 
@@ -51,8 +52,8 @@ Key merged PRs (chronological; full list is the GitHub audit, Section 4, due Dec
 
 **Not yet shipped / still open** (not counted as shipped functionality above — see "Open items" below for detail):
 
-- #365 — regression test confirming the what-if simulator inherits the #323 cash-exclusion fix (QA D-02, Risk side); references #355, Risk side only. Open, awaiting Arthur's post-freeze approval and Raniya's QA-log confirmation; recorded as late work per the Nov 25 freeze.
-- #351 — Risk UI redesign (closes #350): visual/layout redesign of Risk summary, Warnings, Thresholds, Target allocation and the What-if simulator. Open, not merged; no business-logic or API changes, presentational only.
+- #365 — regression test confirming the what-if simulator inherits the #323 cash-exclusion fix (QA D-02, Risk side); references #355, Risk side only. `CHANGES_REQUESTED`; awaiting Tharun's formal approval, Arthur's post-freeze approval, and Raniya's QA-log confirmation; recorded as late work per the Nov 25 freeze.
+- #351 — Risk UI redesign (closes #350): visual/layout redesign of Risk summary, Warnings, Thresholds, Target allocation and the What-if simulator. Approved by Tharun but not merged; a minor rounding-display issue and feature-freeze coordination with Arthur/Raniya are still unresolved; no business-logic or API changes, presentational only.
 
 ## Test suite (by layer, CI-verified)
 
@@ -86,13 +87,13 @@ Key merged PRs (chronological; full list is the GitHub audit, Section 4, due Dec
 
 Risk usability checklist (R-01–R-10): 9 PASS, 1 FAIL (R-09, dark-theme contrast — shared root cause #342, fixed and re-verified). Bug issues filed from this pass: #341 (score numbers unlabelled) and #343 (target-allocation wording) — both closed same week with regression tests (#336, #348).
 
-Dashboard-level cross-check (D-02, QA C/D section): Risk what-if's `portfolio.valueBefore` disagreed with Charts/Dashboard (10,640 vs 10,140) — same root cause as carry-over issue #323 (synthetic CASH holding double-counted), extending to a fourth caller (`WhatIfService`) that hadn't been locked down by a test. Fixed in #362 (production fix) and #365 (regression test + QA-log update, late/post-freeze). On #365, Tharun confirmed there are no remaining technical concerns with the regression test itself, but formal PR approval is still pending on the procedural items: Arthur's post-freeze approval and Raniya's QA-log confirmation. Overview's separate 9,640 reading is a distinct, still-open discrepancy outside the Risk module; #355 stays open for that.
+Dashboard-level cross-check (D-02, QA C/D section): Risk what-if's `portfolio.valueBefore` disagreed with Charts/Dashboard (10,640 vs 10,140) — same root cause as carry-over issue #323 (synthetic CASH holding double-counted), extending to a fourth caller (`WhatIfService`) that hadn't been locked down by a test. The production fix is merged in #362. The regression test and QA-log update are proposed separately in #365, which has **not yet merged** — so the test coverage for this fix is still pending, even though the fix itself is live. On #365, Tharun confirmed there are no further technical concerns with the regression test itself, but his formal `CHANGES_REQUESTED` review has not been superseded by an approval, and approval is still pending on the procedural items: Arthur's explicit post-freeze approval and Raniya's confirmation of the shared QA-log update. Overview's separate 9,640 reading is a distinct, still-open discrepancy outside the Risk module; #355 stays open for that.
 
 ## Open items as of the Dec 2 final check
 
 - #355 (QA D-02) stays open: Overview's 9,640 figure is unreconciled.
-- PR #365 still awaiting re-review from Arthur and a first review from Raniya. Arthur's Nov 27 `CHANGES_REQUESTED` was a PR-description wording fix only (no code change) and Sesha addressed it Nov 28; neither Arthur nor Raniya has re-reviewed since, so GitHub still shows the PR as `CHANGES_REQUESTED` pending that re-review.
-- PR #351 (Risk UI redesign, closes #350) is approved but still unmerged — presentational only, not yet shipped.
+- PR #365 is `CHANGES_REQUESTED` on GitHub from two formal reviews: Tharun's Nov 26 review (superseded on the technical points by his own Nov 27 comments confirming "no further technical concerns," but never formally re-submitted as an approval) and Arthur's Nov 27 review (a PR-description wording fix only, no code change, addressed by Sesha on Nov 28). Outstanding before merge: Tharun's formal approval, Arthur's explicit post-freeze approval, and Raniya's confirmation of the shared QA-log update — none of which has been given yet.
+- PR #351 (Risk UI redesign, closes #350) is approved by Tharun but still unmerged. Two items from his approval comment remain unresolved: a minor display issue (a 99.96% target-allocation total still rounds to show "100% / 100%", relying on color alone to signal it's incomplete) and feature-freeze coordination (Arthur was asked on Nov 24 to confirm this presentational-only redesign was permitted after the UI freeze; no response from Arthur or Raniya is recorded on the PR). Presentational only, no business-logic or API changes either way.
 - No committed Nov 12 demo acceptance record found in the repo; flagged to Arthur rather than assumed.
 - No other open Risk defects as of this check (#341, #343, #342 all closed with regression tests).
 - Demo segment: see `project-docs/iteration-3/evidence/risk-demo-recording-log.md` for recording status.
