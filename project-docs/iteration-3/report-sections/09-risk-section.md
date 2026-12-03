@@ -10,6 +10,15 @@ have merged since the Nov 28 #372 merge; #374 (documentation-only: demo script a
 evidence updates) merged Nov 29 and is already reflected in the evidence files it touched, so no
 further content below changed as a result of this check.
 
+**Second final check performed Wed Dec 2** (Sprint Plan Phase D / QA Plan A1's own Dec 2 row):
+re-checked every PR and issue number below again against live GitHub state. #378 (Dec 1 report
+final-check and demo-recording readiness log) merged Dec 2 (documentation-only; its content is
+already folded into this section and `risk-demo-recording-log.md`). No other Risk-related PR
+merged since. Main is green (`Build code` and `Demo environment` both passed on commit
+`9cda42445`, the #378 merge commit; `Extract locales` failed, the known pre-existing/unrelated
+workflow not tracked as a blocking check in this project). No content below changed as a result
+of this second check beyond the "Open items" update.
+
 All test counts and coverage figures below are copied from CI, not written from memory:
 
 - Unit + component job (`Unit tests`), run [46067807632](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46067807632), commit `31943be8`, main, 2026-11-27.
@@ -79,11 +88,11 @@ Risk usability checklist (R-01–R-10): 9 PASS, 1 FAIL (R-09, dark-theme contras
 
 Dashboard-level cross-check (D-02, QA C/D section): Risk what-if's `portfolio.valueBefore` disagreed with Charts/Dashboard (10,640 vs 10,140) — same root cause as carry-over issue #323 (synthetic CASH holding double-counted), extending to a fourth caller (`WhatIfService`) that hadn't been locked down by a test. Fixed in #362 (production fix) and #365 (regression test + QA-log update, late/post-freeze). On #365, Tharun confirmed there are no remaining technical concerns with the regression test itself, but formal PR approval is still pending on the procedural items: Arthur's post-freeze approval and Raniya's QA-log confirmation. Overview's separate 9,640 reading is a distinct, still-open discrepancy outside the Risk module; #355 stays open for that.
 
-## Open items as of the Dec 1 final check
+## Open items as of the Dec 2 final check
 
 - #355 (QA D-02) stays open: Overview's 9,640 figure is unreconciled.
-- PR #365 awaiting Arthur's and Raniya's sign-off before merge (no outstanding technical concerns on the test itself; re-requested from both as of Nov 29).
-- PR #351 (Risk UI redesign, closes #350) is open and unmerged — presentational only, not yet shipped.
+- PR #365 still awaiting re-review from Arthur and a first review from Raniya. Arthur's Nov 27 `CHANGES_REQUESTED` was a PR-description wording fix only (no code change) and Sesha addressed it Nov 28; neither Arthur nor Raniya has re-reviewed since, so GitHub still shows the PR as `CHANGES_REQUESTED` pending that re-review.
+- PR #351 (Risk UI redesign, closes #350) is approved but still unmerged — presentational only, not yet shipped.
 - No committed Nov 12 demo acceptance record found in the repo; flagged to Arthur rather than assumed.
 - No other open Risk defects as of this check (#341, #343, #342 all closed with regression tests).
 - Demo segment: see `project-docs/iteration-3/evidence/risk-demo-recording-log.md` for recording status.
