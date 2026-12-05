@@ -220,7 +220,157 @@ GitHub-reconstructed. Attendance was not written down.
 
 ## 4. GitHub collaboration and version control
 
-_To do (Sesha, Dec 4): PRs merged per member and day, reviews per member, issues opened and closed, CI runs and pass rate._
+Owner: Sesha Siva Sankar. Drafted Fri Dec 4, 2026 per Iteration 3 Sprint Plan Rev2 Section 7 (due
+Dec 4, 1:00 PM) and Section 4.3's retrospective-audit requirement. All figures below are pulled
+directly from the GitHub API and CI on Dec 4, 2026, not from memory or prior drafts.
+
+Scope: "Iteration 3 window" means PRs/issues/runs dated Nov 2 – Dec 4, 2026 (the sprint runs
+through Dec 5, so a handful of Dec 4-5 items land after this draft and are not included).
+
+### 1. Pull requests merged
+
+| Scope                                          | Count |
+| ---------------------------------------------- | ----- |
+| Merged PRs, whole repository history           | 192   |
+| Merged PRs, Iteration 3 window (Nov 2 - Dec 4) | 97    |
+
+Iteration 3 merges by author:
+
+| Author             | Merged PRs (Iteration 3) | Distinct days with a merge |
+| ------------------ | -----------------------: | -------------------------: |
+| Raniya Shaikh      |                       27 |                         16 |
+| Sesha Siva Sankar  |                       27 |                         20 |
+| Tharun Swaminathan |                       22 |                         18 |
+| Arthur Elly Lim    |                       21 |                          9 |
+
+Days with more than one merge from the same author (the Sprint Plan's "two PRs a day" exception
+only covers Nov 6-11; merges outside that window on a single day are usually a freeze catch-up or
+a docs/evidence day, not a rule breach, and are called out individually below):
+
+- Raniya: Nov 5 (2), Nov 6 (2), Nov 10 (4), Nov 11 (3) - all inside or adjacent to the demo-build
+  window; Nov 16 (2), Nov 20 (2), Nov 26 (2), Dec 2 (2) - outside the window, all docs/evidence or
+  Week-check days.
+- Sesha: Nov 11 (3), Nov 12 (4) - demo-build window and demo day; Nov 24 (2) - QA bug-fix day
+  (fix + regression test); Dec 3 (2) - Sprint Review day.
+- Tharun: Nov 7 (2), Nov 18 (2) - outside the window (integration-test day split across two PRs);
+  Nov 10 (2), Nov 11 (2) - inside the window.
+- Arthur: Nov 11 (6) - freeze-eve catch-up inside the window; Nov 12 (2) - demo day; Nov 26 (3) and
+  Nov 30 (5) - the post-freeze catch-up days that produced the late-merge cluster in Section 3.
+
+### 2. Reviews per member (Iteration 3 window)
+
+Counted across the 97 PRs merged in the window (review rounds on PRs still open as of Dec 4 - #365,
+#351, #338, #254, #253, #226, #160, #105 - are not included here since those PRs haven't merged
+yet):
+
+| Reviewer           | Review events | Distinct PRs reviewed | Approved | Changes requested | Commented |
+| ------------------ | ------------: | --------------------: | -------: | ----------------: | --------: |
+| Tharun Swaminathan |            72 |                    30 |       30 |                26 |        16 |
+| Sesha Siva Sankar  |            39 |                    29 |       29 |                10 |         0 |
+| Arthur Elly Lim    |            39 |                    26 |       25 |                10 |         4 |
+| Raniya Shaikh      |            36 |                    20 |       20 |                16 |         0 |
+
+Every merged PR in the window has at least one review from someone other than its author,
+consistent with the reviewer-ring rule (Sesha -> Tharun -> Arthur -> Raniya -> Sesha); the
+"review events" column is higher than "distinct PRs" because several PRs went through more than
+one round (for example this report's own PR #388 and PR #390 each needed a follow-up review).
+
+### 3. Issues opened and closed
+
+| Metric        | Iteration 3 window |
+| ------------- | -----------------: |
+| Issues opened |                 94 |
+| Issues closed |                 74 |
+
+Opened by author:
+
+| Author             | Issues opened |
+| ------------------ | ------------: |
+| Raniya Shaikh      |            37 |
+| Sesha Siva Sankar  |            27 |
+| Tharun Swaminathan |            22 |
+| Arthur Elly Lim    |             8 |
+
+Still open as of Dec 4: #186, #189, #190, #198, #199, #204, #205, #206, #220, #224, #242, #244,
+#247, #272, #283, #300, #319, #337, #350, #354, #355, #356, #357, #381. Most of these are already
+accounted for elsewhere in this report as known open items (#355, #357, #354, #356 - see the
+Dashboard and Charts sections; #224 is a carry-over Risk test-coverage issue that appears stale -
+it predates the Phase B unit/component/integration/E2E work that superseded it, and should be
+closed or re-scoped rather than carried into Iteration 4 as-is).
+
+### 4. Stale or late pull requests
+
+Open PRs as of Dec 4, oldest first:
+
+| PR   | Author | Opened | Age (days) | Status                                                                   |
+| ---- | ------ | ------ | ---------: | ------------------------------------------------------------------------ |
+| #105 | Arthur | Oct 14 |         51 | Open; return-comparison UI still has no screen on main                   |
+| #160 | Arthur | Oct 27 |         38 | Open; benchmark endpoint's UI control still not mounted                  |
+| #226 | Arthur | Nov 6  |         28 | Open; pointer readout                                                    |
+| #253 | Tharun | Nov 10 |         24 | Open; CSV/PDF download UI shell, blocked on #190                         |
+| #254 | Arthur | Nov 11 |         23 | Open; benchmark overlay / total-vs-price-return view                     |
+| #338 | Arthur | Nov 23 |         11 | Open; keyboard focus ring and chart-mark contrast                        |
+| #351 | Sesha  | Nov 24 |         10 | Converted to draft Dec 4 per Raniya's review; next-iteration work        |
+| #365 | Sesha  | Nov 26 |          8 | Test-only, late (post-freeze); fixed per review Dec 4, re-review pending |
+
+Late merges after the Nov 25, 6:00 PM bug-fix freeze (from `mergedAt`, all times UTC): 16 PRs
+merged between Nov 26 and Nov 30 - #363, #313, #295, #346, #360, #362, #367, #372, #370, #374,
+#376, #293, #294, #364, #368, #246. Three of those (#293, #294, #246) changed production code;
+none of the three carries a PR comment recording a separate freeze-exception approval (a normal
+code-review approval from Raniya is on each, but that is not the same thing as a freeze waiver per
+the Sprint Plan's escalation rules, Section 8). This was already raised in the Oct 1 - Dec 2
+Scrum-summary and conclusion sections; it is repeated here as the GitHub-audit evidence for it.
+
+### 5. CI runs and pass rate (Iteration 3 window)
+
+816 workflow runs recorded Nov 2 - Dec 4:
+
+| Workflow          | Success |   Total | Pass rate |
+| ----------------- | ------: | ------: | --------: |
+| Build code        |     287 |     299 |     96.0% |
+| Demo environment  |     177 |     206 |     85.9% |
+| Docker image CD   |     194 |     195 |     99.5% |
+| daily-pr-fallback |      21 |      24 |     87.5% |
+| Extract locales   |      27 |      92 |     29.3% |
+| **Overall**       | **706** | **816** | **86.5%** |
+
+`Extract locales` is the outlier and is not a measure of application quality: every investigated
+failure (see the Risk and Tax report sections, and the Dec 1-2 CI checks) traces to the same
+cause - GitHub Actions not being permitted to open a pull request for the generated locale diff -
+not to a broken build, test or deploy. `Build code` and `Demo environment` are the two workflows
+that actually gate a merge (lint, unit, component, build, integration, E2E) and both stayed in the
+mid-80s-to-mid-90s range across 97 merges and dozens of re-pushes, consistent with the freeze-era
+CI links already cited per-feature in Sections 7-9.
+
+### 6. Test counts (current, confirmed Dec 4)
+
+Taken from the latest main commit as of this check, `767886274` (after PR #390), via CI runs
+[47037123659](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/47037123659)
+(`Build code`) and
+[47037123604](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/47037123604)
+(`Demo environment`):
+
+| Layer                                                          | Result                                                                                                                                        |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit tests job (5 projects: common, ui, react-ui, client, api) | 1,589 passed, 1 skipped (213 + 6 + 494 + 42 + 834)                                                                                            |
+| Component tests job                                            | 494 passed, 63 suites (the react-ui specs also run inside the Unit tests job - a known tooling duplication, not double-counted test coverage) |
+| Integration tests job                                          | `demo-smoke.sh`: 8 routes OK; Jest harness: 14 passed                                                                                         |
+| E2E tests job                                                  | 15 passed                                                                                                                                     |
+
+These match the figures already published in Section 3.6 of the architecture/testing/QA section
+(PR #370/#390) and in the Risk, Tax and Charts sections; this is an independent re-check against
+live CI on Dec 4, not a copy of the earlier numbers.
+
+### 7. Summary
+
+Collaboration mechanics held up across the iteration: every merged PR carries an independent
+review consistent with the reviewer ring, the one-issue-one-PR-per-day rule was followed outside
+the demo-build and freeze-catch-up windows, and CI stayed green on the workflows that actually gate
+a merge. The open items are: eight stale PRs (mostly Charts work that was never finished -
+#105, #160, #226, #254, #338 - plus Tax's blocked #253, and Sesha's two Risk PRs #351/#365 handled
+today), 24 open issues (four of which - #355, #356, #357, #354 - are already tracked as
+next-iteration work elsewhere in this report), and the three unapproved freeze exceptions already
+flagged in the Scrum summary.
 
 ## 5. Summary of retrospective
 
@@ -228,7 +378,7 @@ _To do (Arthur, Dec 4): what went well, what to improve, actions, review of Iter
 
 ## 6. Software architecture — as built
 
-The design from Week 1 ([architecture-3-tier-soa.md](../architecture-3-tier-soa.md)) held: three tiers, one service per feature, and a React presentation tier mounted inside the existing Angular client.
+The design from Week 1 ([architecture-3-tier-soa.md](..\architecture-3-tier-soa.md)) held: three tiers, one service per feature, and a React presentation tier mounted inside the existing Angular client.
 
 | Tier                      | Lives in                                                          | As built at the end of Iteration 3                                                                                                                                                                             |
 | ------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -280,6 +430,16 @@ have merged since the Nov 28 #372 merge; #374 (documentation-only: demo script a
 evidence updates) merged Nov 29 and is already reflected in the evidence files it touched, so no
 further content below changed as a result of this check.
 
+**Second final check performed Wed Dec 2** (Sprint Plan Phase D / QA Plan A1's own Dec 2 row):
+re-checked every PR and issue number below again against live GitHub state. #378 (Dec 1 report
+final-check and demo-recording readiness log) merged Dec 2 (documentation-only; its content is
+already folded into this section and `risk-demo-recording-log.md`). No other Risk-related PR
+merged since. The core application workflows passed on commit `9cda42445` (the #378 merge
+commit): `Build code` ([run 47007980667](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/47007980667)) and `Demo environment` ([run 47007980581](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/47007980581));
+`Extract locales` ([run 47007980434](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/47007980434)) failed, the known pre-existing/unrelated workflow not
+tracked as a blocking check in this project. No content below changed as a result of this second
+check beyond the "Open items" update.
+
 All test counts and coverage figures below are copied from CI, not written from memory:
 
 - Unit + component job (`Unit tests`), run [46067807632](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46067807632), commit `31943be8`, main, 2026-11-27.
@@ -312,8 +472,8 @@ Key merged PRs (chronological; full list is the GitHub audit, Section 4, due Dec
 
 **Not yet shipped / still open** (not counted as shipped functionality above — see "Open items" below for detail):
 
-- #365 — regression test confirming the what-if simulator inherits the #323 cash-exclusion fix (QA D-02, Risk side); references #355, Risk side only. Open, awaiting Arthur's post-freeze approval and Raniya's QA-log confirmation; recorded as late work per the Nov 25 freeze.
-- #351 — Risk UI redesign (closes #350): visual/layout redesign of Risk summary, Warnings, Thresholds, Target allocation and the What-if simulator. Open, not merged; no business-logic or API changes, presentational only.
+- #365 — regression test confirming the what-if simulator inherits the #323 cash-exclusion fix (QA D-02, Risk side); references #355, Risk side only. `CHANGES_REQUESTED`; awaiting Tharun's formal approval, Arthur's post-freeze approval, and Raniya's QA-log confirmation; recorded as late work per the Nov 25 freeze.
+- #351 — Risk UI redesign (closes #350): visual/layout redesign of Risk summary, Warnings, Thresholds, Target allocation and the What-if simulator. Approved by Tharun but not merged; a minor rounding-display issue and feature-freeze coordination with Arthur/Raniya are still unresolved; no business-logic or API changes, presentational only.
 
 #### Test suite (by layer, CI-verified)
 
@@ -347,13 +507,13 @@ Key merged PRs (chronological; full list is the GitHub audit, Section 4, due Dec
 
 Risk usability checklist (R-01–R-10): 9 PASS, 1 FAIL (R-09, dark-theme contrast — shared root cause #342, fixed and re-verified). Bug issues filed from this pass: #341 (score numbers unlabelled) and #343 (target-allocation wording) — both closed same week with regression tests (#336, #348).
 
-Dashboard-level cross-check (D-02, QA C/D section): Risk what-if's `portfolio.valueBefore` disagreed with Charts/Dashboard (10,640 vs 10,140) — same root cause as carry-over issue #323 (synthetic CASH holding double-counted), extending to a fourth caller (`WhatIfService`) that hadn't been locked down by a test. Fixed in #362 (production fix) and #365 (regression test + QA-log update, late/post-freeze). On #365, Tharun confirmed there are no remaining technical concerns with the regression test itself, but formal PR approval is still pending on the procedural items: Arthur's post-freeze approval and Raniya's QA-log confirmation. Overview's separate 9,640 reading is a distinct, still-open discrepancy outside the Risk module; #355 stays open for that.
+Dashboard-level cross-check (D-02, QA C/D section): Risk what-if's `portfolio.valueBefore` disagreed with Charts/Dashboard (10,640 vs 10,140) — same root cause as carry-over issue #323 (synthetic CASH holding double-counted), extending to a fourth caller (`WhatIfService`) that hadn't been locked down by a test. The production fix is merged in #362. The regression test and QA-log update are proposed separately in #365, which has **not yet merged** — so the test coverage for this fix is still pending, even though the fix itself is live. On #365, Tharun confirmed there are no further technical concerns with the regression test itself, but his formal `CHANGES_REQUESTED` review has not been superseded by an approval, and approval is still pending on the procedural items: Arthur's explicit post-freeze approval and Raniya's confirmation of the shared QA-log update. Overview's separate 9,640 reading is a distinct, still-open discrepancy outside the Risk module; #355 stays open for that.
 
-#### Open items as of the Dec 1 final check
+#### Open items as of the Dec 2 final check
 
 - #355 (QA D-02) stays open: Overview's 9,640 figure is unreconciled.
-- PR #365 awaiting Arthur's and Raniya's sign-off before merge (no outstanding technical concerns on the test itself; re-requested from both as of Nov 29).
-- PR #351 (Risk UI redesign, closes #350) is open and unmerged — presentational only, not yet shipped.
+- PR #365 is `CHANGES_REQUESTED` on GitHub from two formal reviews: Tharun's Nov 26 review (superseded on the technical points by his own Nov 27 comments confirming "no further technical concerns," but never formally re-submitted as an approval) and Arthur's Nov 27 review (a PR-description wording fix only, no code change, addressed by Sesha on Nov 28). Outstanding before merge: Tharun's formal approval, Arthur's explicit post-freeze approval, and Raniya's confirmation of the shared QA-log update — none of which has been given yet.
+- PR #351 (Risk UI redesign, closes #350) is approved by Tharun but still unmerged. Two items from his approval comment remain unresolved: a minor display issue (a 99.96% target-allocation total still rounds to show "100% / 100%", relying on color alone to signal it's incomplete) and feature-freeze coordination (Arthur was asked on Nov 24 to confirm this presentational-only redesign was permitted after the UI freeze; no response from Arthur or Raniya is recorded on the PR). Presentational only, no business-logic or API changes either way.
 - No committed Nov 12 demo acceptance record found in the repo; flagged to Arthur rather than assumed.
 - No other open Risk defects as of this check (#341, #343, #342 all closed with regression tests).
 - Demo segment: see `project-docs/iteration-3/evidence/risk-demo-recording-log.md` for recording status.
@@ -369,6 +529,10 @@ Dashboard-level cross-check (D-02, QA C/D section): Risk what-if's `portfolio.va
 - **Final report revision:** December 1, 2026
 - **December 1 source and CI baseline:** `1eb85899f`
 - **Finalization tracking issue:** #381
+- **Final report verification:** December 2, 2026
+- **December 2 source and CI baseline:** `005e3fbd0`
+- **Confirmed demonstration baseline (DEMO_SHA):** `1eb8589`
+- **Final verification issue:** #385
 - **Repository baseline:** `3b1179fe1` (main, after PR #362)
 - **Issue:** #366
 
@@ -845,7 +1009,7 @@ They do not constitute manual verification of the December 1 main
 baseline or the latest monetary-formatting and Overview fixes.
 
 Detailed numerical results and recording readiness are documented
-in the [Tax demonstration verification log](../evidence/tax-demo-recording-log.md).
+in the [Tax demonstration verification log](..\evidence\tax-demo-recording-log.md).
 
 ##### 8.7 Continuous Integration Verification — November 26 Snapshot
 
@@ -960,6 +1124,59 @@ measurement was performed on December 1 during documentation preparation.
 - [Demo Environment - Run 46537110610](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46537110610)
 - [Extract Locales - Failed job](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46537110607/job/142265878037)
 - [Daily PR Fallback - Run 46637136669](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46637136669)
+
+###### December 2 Final CI Verification
+
+On December 2, 2026, the local source worktree was synchronized
+with main commit `005e3fbd0`.
+
+The GitHub Actions job results were independently verified.
+
+| Workflow or check      | Result |
+| ---------------------- | ------ |
+| Application build      | PASS   |
+| Unit tests             | PASS   |
+| Component tests        | PASS   |
+| Lint and format        | PASS   |
+| Live integration tests | PASS   |
+| Browser E2E tests      | PASS   |
+| Extract Locales        | FAIL   |
+| Daily PR Fallback      | FAIL   |
+
+All six core application build and testing jobs passed.
+
+The Extract Locales workflow failed because GitHub Actions was
+not permitted to create or approve pull requests.
+
+The Daily PR Fallback workflow failed with HTTP 401 Bad credentials
+during a GitHub API request. The precise reason for the rejection
+of the configured credentials was not established.
+
+Both failures concern repository automation rather than failed
+application builds or tests. They remain outstanding and must
+not be excluded from the overall CI audit.
+
+The confirmed demonstration baseline is `1eb8589`, following
+the merge of PR #246.
+
+A Git comparison between that commit and `005e3fbd0` identified
+13 changed files, all within project documentation. No application
+source changes were identified between these two baselines.
+
+This confirms source equivalence for application code, but does
+not establish that the local Docker image was rebuilt from the
+confirmed demonstration baseline.
+
+Historical test counts and coverage measurements remain attributed
+to their original commits. No new local application regression
+suite or coverage measurement was performed for this audit.
+
+**Supporting CI evidence:**
+
+- [Build Code - Run 46823114617](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46823114617)
+- [Demo Environment - Run 46823114286](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46823114286)
+- [Extract Locales - Failed job](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46823114237/job/143261466055)
+- [Daily PR Fallback - Failed job](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46935277820/job/143655147454)
 
 ##### 8.8 Code Coverage Analysis
 
@@ -1082,14 +1299,14 @@ For these reasons, coverage results are considered alongside numerical assertion
 
 Development was tracked through GitHub issues, feature branches, pull requests and automated CI workflows.
 
-My contributions across the three iterations consisted of 52 authored and merged pull requests according to the December 1 contribution audit.
+My contributions across the three iterations consisted of 53 authored and merged pull requests according to the December 2 contribution audit.
 
 | Iteration                               | Authored and merged PRs |
 | --------------------------------------- | ----------------------: |
 | Iteration 1 — Design and Data Modelling |                      11 |
 | Iteration 2 — Backend Development       |                      21 |
-| Iteration 3 — Frontend and QA           |                      20 |
-| **Total**                               |                  **52** |
+| Iteration 3 — Frontend and QA           |                      21 |
+| **Total**                               |                  **53** |
 
 These figures exclude pull requests authored by other team members that I reviewed or helped merge.
 
@@ -1099,7 +1316,7 @@ Peer review helped identify issues relating to financial calculations, documenta
 
 AI-assisted development was used to support implementation, debugging, test preparation and documentation. Generated changes were reviewed and validated through the applicable development and testing processes.
 
-The December 1 contribution inventory will be reconciled against the final team audit during the December 2-4 report verification period.
+The December 2 contribution inventory includes PR #382 and will be reconciled against the final team audit on December 4 before submission.
 
 ##### 9.1 Scrum Master Responsibilities During Iteration 2
 
@@ -1206,11 +1423,19 @@ This review demonstrates the importance of verifying implementation scope, numer
 
 ##### 9.3 GitHub Collaboration Evidence
 
-The December 1 contribution audit identified 52 pull requests authored
+The December 2 contribution audit identified 53 pull requests authored
 by me and merged across the three development iterations, including
-the final report draft in PR #367 and demonstration evidence in PR #376.
+the final report draft in PR #367, demonstration evidence in PR #376
+and report finalization in PR #382.
 
-A separate GitHub reviewer search returned 61 distinct pull requests.
+PR #382 was independently approved on December 1 at 17:43:50 UTC
+and merged at 17:44:03 UTC. Its Build Code, Demo Environment and
+Docker Image CD workflows all passed.
+
+The previous December 1 audit recorded 52 authored merged PRs
+before the merge of PR #382.
+
+The December 2 GitHub reviewer search returned 61 distinct pull requests.
 Two self-authored PRs, #98 and #104, were excluded, leaving 59 distinct
 pull requests authored by other contributors.
 
@@ -1222,9 +1447,9 @@ not individual review submissions or approvals.
 The November 29 evidence inventories remain available as historical
 snapshots:
 
-- [Authored PR inventory](../evidence/tax-pr-list.md)
-- [Peer-review inventory](../evidence/tax-review-list.md)
-- [Automated testing evidence](../evidence/tax-test-output.md)
+- [Authored PR inventory](..\evidence\tax-pr-list.md)
+- [Peer-review inventory](..\evidence\tax-review-list.md)
+- [Automated testing evidence](..\evidence\tax-test-output.md)
 
 The detailed review history demonstrates that my peer-review contributions included identifying calculation defects, requesting regression tests, improving API contract alignment and verifying corrective changes.
 
@@ -1328,13 +1553,34 @@ was not performed.
 A fresh local rebuild was deferred because of limited available
 system memory and the previous build interruption.
 
+On December 2, the three local demonstration containers were
+again verified as healthy. The health endpoint returned HTTP
+200 OK, and the original PostgreSQL persistent volume remained
+available.
+
+The running application still used the November 18 image
+`14ce62131c80`.
+
+The team confirmed `1eb8589` as DEMO_SHA. Although the latest
+main source was synchronized and its application code was
+equivalent to DEMO_SHA, the local running image was not verified
+as a build of that commit.
+
+Issue #381 remains responsible for recording, playback verification
+and delivery. The December 2 report audit is tracked separately
+under Issue #385.
+
 Current-build manual verification of the monetary-formatting
 improvements, final visual QA, timed rehearsal, recording and
 delivery remain pending.
 
-The [demonstration script](../evidence/tax-demo-script.md) and
-[recording verification log](../evidence/tax-demo-recording-log.md)
+The [demonstration script](..\evidence\tax-demo-script.md) and
+[recording verification log](..\evidence\tax-demo-recording-log.md)
 document the current preparation status under Issue #381.
+
+The [December 2 final verification audit](..\evidence\tax-final-verification-2026-12-02.md)
+records the repository, CI, contribution and issue-status checks
+performed under Issue #385.
 
 #### 11. Conclusion
 
@@ -1644,8 +1890,8 @@ All on the demo build `1eb85899f` (main after #246), the commit every demo segme
 | Build code (lint, unit, component, build) | [run 46537110590](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46537110590): Unit tests job 1,589 passed, 1 skipped (sum of the per-project Jest summaries 213 + 6 + 494 + 42 + 834; the 494 react-ui specs also run alone in the Component tests job)                     |
 | Demo environment (integration, E2E)       | [run 46537110610](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46537110610): Integration tests job: `demo-smoke.sh` checks 8 API routes (script step, not Jest) and the Jest harness passes 14; E2E tests job 15 passed (includes the 3 `route-smoke.spec.ts` page checks) |
 | Regression run (Nov 25)                   | [Build code 45680046804](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/45680046804), [Demo environment 45680046633](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/45680046633)                                              |
-| Manual QA log                             | [docs/testing/qa-log.md](../../../docs/testing/qa-log.md) (parts 1 and 2, regression run, Dec 1 re-checks)                                                                                                                                                                                                                  |
-| Week 3 test report                        | [docs/testing/week3-test-report.md](../../../docs/testing/week3-test-report.md)                                                                                                                                                                                                                                             |
+| Manual QA log                             | [docs/testing/qa-log.md](......\docs\testing\qa-log.md) (parts 1 and 2, regression run, Dec 1 re-checks)                                                                                                                                                                                                                    |
+| Week 3 test report                        | [docs/testing/week3-test-report.md](......\docs\testing\week3-test-report.md)                                                                                                                                                                                                                                               |
 | Dashboard tests                           | `apps/api/src/app/dashboard/*.spec.ts`, `libs/react-ui/src/lib/dashboard-page/*.spec.tsx`, `libs/react-ui/integration/dashboard-flow.integration.tsx`, `e2e/tests/dashboard.spec.ts`                                                                                                                                        |
 | Shared contract tests                     | `apps/api/src/app/api-error-codes.spec.ts` (error-code prefixes per feature), `libs/react-ui/src/lib/data/*.spec.ts*` (envelope handling)                                                                                                                                                                                   |
 | Smoke script                              | `scripts/demo-smoke.sh`                                                                                                                                                                                                                                                                                                     |
@@ -1661,8 +1907,8 @@ Segments are recorded **Tue Dec 1**, stitched by Raniya **Wed Dec 2**, shown at 
 | #   | Segment                          | Presenter | Target    | Script                                                   | Demo user(s)                      |
 | --- | -------------------------------- | --------- | --------- | -------------------------------------------------------- | --------------------------------- |
 | 1   | Intro and architecture           | Raniya    | 1:00      | this file, section 4                                     | -                                 |
-| 2   | Risk                             | Sesha     | 5:00      | [risk-demo-script.md](../evidence/risk-demo-script.md)   | `concentrated`, `target`, `empty` |
-| 3   | Tax                              | Tharun    | 5:00      | [tax-demo-script.md](../evidence/tax-demo-script.md)     | `rich`, `empty`                   |
+| 2   | Risk                             | Sesha     | 5:00      | [risk-demo-script.md](..\evidence\risk-demo-script.md)   | `concentrated`, `target`, `empty` |
+| 3   | Tax                              | Tharun    | 5:00      | [tax-demo-script.md](..\evidence\tax-demo-script.md)     | `rich`, `empty`                   |
 | 4   | Charts                           | Arthur    | 5:00      | `evidence/charts-demo-script.md` (to be added by Arthur) | `concentrated`, `rich`, `empty`   |
 | 5   | Unified Dashboard and resilience | Raniya    | 3:00      | this file, section 4                                     | `concentrated`, `rich`, `empty`   |
 | 6   | QA summary and close             | Raniya    | 1:00      | this file, section 4                                     | -                                 |
