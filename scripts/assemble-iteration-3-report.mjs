@@ -5,7 +5,7 @@
 // Sections that are not written yet stay as clearly marked "To do" blocks.
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 
 const ROOT = 'project-docs/iteration-3';
 const OUT = join(ROOT, 'report', 'iteration-3-report.md');
@@ -38,7 +38,7 @@ function relink(markdown, fromFile) {
     /\]\((?!https?:|#|mailto:)([^)\s]+)\)/g,
     (_, target) => {
       const absolute = join(fromDir, target);
-      return `](${relative(dirname(OUT), absolute)})`;
+      return `](${relative(dirname(OUT), absolute).split(sep).join('/')})`;
     }
   );
 }

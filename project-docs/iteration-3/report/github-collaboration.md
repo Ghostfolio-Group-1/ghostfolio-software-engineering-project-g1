@@ -1,20 +1,30 @@
 # GitHub collaboration and version control
 
 Owner: Sesha Siva Sankar. Drafted Fri Dec 4, 2026 per Iteration 3 Sprint Plan Rev2 Section 7 (due
-Dec 4, 1:00 PM) and Section 4.3's retrospective-audit requirement. All figures below are pulled
-directly from the GitHub API and CI on Dec 4, 2026, not from memory or prior drafts.
+Dec 4, 1:00 PM) and Section 4.3's retrospective-audit requirement; revised Dec 5, 2026 per
+Tharun's PR #394 review. All figures below are pulled directly from the GitHub API and CI, not
+from memory or prior drafts.
 
-Scope: "Iteration 3 window" means PRs/issues/runs dated Nov 2 – Dec 4, 2026 (the sprint runs
-through Dec 5, so a handful of Dec 4-5 items land after this draft and are not included).
+Scope and cutoff: "Iteration 3 window" means PRs/issues/runs with a UTC timestamp from
+2026-11-02T00:00:00Z through 2026-12-04T23:59:59Z. All PR/issue/run queries below use `gh`/the
+GitHub REST and GraphQL APIs filtered to that UTC range; counts that include PR #393 (merged
+2026-12-05T04:45:50Z, after the report draft) are called out explicitly where they appear, rather
+than silently folded into the window totals.
 
 ## 1. Pull requests merged
 
-| Scope                                          | Count |
-| ---------------------------------------------- | ----- |
-| Merged PRs, whole repository history           | 192   |
-| Merged PRs, Iteration 3 window (Nov 2 - Dec 4) | 97    |
+"Merged" counts every PR GitHub reports as merged regardless of base branch; "merged into main"
+counts only those whose base branch was `main` at merge time. Four Iteration-3-window PRs merged
+into an intermediate feature branch rather than main directly — #212, #217, #227 and #257, all
+merged Nov 11 as part of the Charts/React-host stacked-branch chain — so the two counts differ:
 
-Iteration 3 merges by author:
+| Scope                                                      | Merged (any base) | Merged into main |
+| ---------------------------------------------------------- | ----------------: | ---------------: |
+| Whole repository history                                   |               193 |              188 |
+| Iteration 3 window (Nov 2 00:00 - Dec 4 23:59 UTC)         |                97 |               93 |
+| Iteration 3 window, including #393 (Dec 5 00:00-05:00 UTC) |                98 |               94 |
+
+Iteration 3 merges by author (Nov 2 - Dec 4 UTC cutoff, any base):
 
 | Author             | Merged PRs (Iteration 3) | Distinct days with a merge |
 | ------------------ | -----------------------: | -------------------------: |
@@ -23,9 +33,13 @@ Iteration 3 merges by author:
 | Tharun Swaminathan |                       22 |                         18 |
 | Arthur Elly Lim    |                       21 |                          9 |
 
-Days with more than one merge from the same author (the Sprint Plan's "two PRs a day" exception
-only covers Nov 6-11; merges outside that window on a single day are usually a freeze catch-up or
-a docs/evidence day, not a rule breach, and are called out individually below):
+Days with more than one merge from the same author are listed below for reference. A merge date
+alone does not establish compliance or a breach of the Sprint Plan's "two PRs a day" exception
+(Nov 6-11): the PR's creation date, any pending work carried from an earlier day, and documented
+freeze exceptions all matter and are not re-derived here from merge timestamps alone. Where a
+day's cluster is already explained elsewhere in this report (a freeze catch-up, a docs/evidence
+day, a demo day) that is noted; days not otherwise explained are listed without a compliance
+judgment:
 
 - Raniya: Nov 5 (2), Nov 6 (2), Nov 10 (4), Nov 11 (3) - all inside or adjacent to the demo-build
   window; Nov 16 (2), Nov 20 (2), Nov 26 (2), Dec 2 (2) - outside the window, all docs/evidence or
@@ -57,10 +71,17 @@ one round (for example this report's own PR #388 and PR #390 each needed a follo
 
 ## 3. Issues opened and closed
 
-| Metric        | Iteration 3 window |
-| ------------- | -----------------: |
-| Issues opened |                 94 |
-| Issues closed |                 74 |
+Query: GitHub REST `issues` endpoint, `state=all`, filtered to items where `pull_request` is null
+(so merged/closed PRs aren't double-counted as issues) and `created_at` or `closed_at` falls
+inside 2026-11-02T00:00:00Z - 2026-12-04T23:59:59Z respectively. "Issues closed" includes
+carry-over issues opened before the window but closed inside it, not only issues opened and
+closed within the window; the two rows are independent populations, not a before/after pair on
+the same set.
+
+| Metric                                                  | Iteration 3 window |
+| ------------------------------------------------------- | -----------------: |
+| Issues opened (`created_at` in window)                  |                 94 |
+| Issues closed (`closed_at` in window, incl. carry-over) |                 74 |
 
 Opened by author:
 
@@ -95,11 +116,26 @@ Open PRs as of Dec 4, oldest first:
 
 Late merges after the Nov 25, 6:00 PM bug-fix freeze (from `mergedAt`, all times UTC): 16 PRs
 merged between Nov 26 and Nov 30 - #363, #313, #295, #346, #360, #362, #367, #372, #370, #374,
-#376, #293, #294, #364, #368, #246. Three of those (#293, #294, #246) changed production code;
-none of the three carries a PR comment recording a separate freeze-exception approval (a normal
-code-review approval from Raniya is on each, but that is not the same thing as a freeze waiver per
-the Sprint Plan's escalation rules, Section 8). This was already raised in the Oct 1 - Dec 2
-Scrum-summary and conclusion sections; it is repeated here as the GitHub-audit evidence for it.
+#376, #293, #294, #364, #368, #246. Checked each by its changed-files list (not by title alone):
+
+- **Production code changed:** #293, #294, #246 (previously identified), plus #295
+  (`home-overview.component.ts`, `react-host.component.ts`, `chart-series-card.tsx`,
+  `interactive-chart.tsx`, `tax-workspace.tsx`, `line-chart.component.ts` and others) and #362
+  (`risk-evaluation.service.ts`, `exposure.service.ts`, `target-allocation.mapper.ts`,
+  `risk-threshold-row.tsx`) — five PRs so far. #364 is also production despite its `test(charts):`
+  title: alongside its `.spec.tsx` files it adds `DrawdownCard` into `InteractiveChart`
+  (`interactive-chart.tsx`), a real UI change, not a test-only commit — so PR titles don't reliably
+  signal whether a late merge touched production code and weren't relied on here.
+- **Test/docs/tooling only, no production files:** #363, #313, #346, #360, #367, #372, #370,
+  #374, #376, #368 (checked individually; #313's non-spec files are integration-test harness code
+  under `libs/react-ui/integration/`, not application source).
+
+None of the six production-code PRs (#293, #294, #246, #295, #362, #364) carries a PR comment
+recording a separate freeze-exception approval (a normal code-review approval from Raniya is on
+each, but that is not the same thing as a freeze waiver per the Sprint Plan's escalation rules,
+Section 8). This was already raised in the Oct 1 - Dec 2 Scrum-summary and conclusion sections for
+the original three; it is repeated and corrected here (three PRs understated the true count) as
+the GitHub-audit evidence for it.
 
 ## 5. CI runs and pass rate (Iteration 3 window)
 
@@ -144,10 +180,12 @@ live CI on Dec 4, not a copy of the earlier numbers.
 ## 7. Summary
 
 Collaboration mechanics held up across the iteration: every merged PR carries an independent
-review consistent with the reviewer ring, the one-issue-one-PR-per-day rule was followed outside
-the demo-build and freeze-catch-up windows, and CI stayed green on the workflows that actually gate
-a merge. The open items are: eight stale PRs (mostly Charts work that was never finished -
-#105, #160, #226, #254, #338 - plus Tax's blocked #253, and Sesha's two Risk PRs #351/#365 handled
-today), 24 open issues (four of which - #355, #356, #357, #354 - are already tracked as
-next-iteration work elsewhere in this report), and the three unapproved freeze exceptions already
-flagged in the Scrum summary.
+review consistent with the reviewer ring, and CI stayed green on the workflows that actually gate
+a merge. Same-day multiple-merge clusters outside the Nov 6-11 exception window are explained
+individually above rather than labeled compliant or non-compliant on timestamps alone. The open
+items are: eight stale PRs (mostly Charts work that was never finished - #105, #160, #226, #254,
+#338 - plus Tax's blocked #253, and Sesha's two Risk PRs #351/#365 handled today), 24 open issues
+(four of which - #355, #356, #357, #354 - are already tracked as next-iteration work elsewhere in
+this report), and six post-freeze production-code merges without a recorded freeze-exception
+approval (#293, #294, #246, #295, #362, #364) - three more than previously flagged in the Scrum
+summary, since #295, #362 and the mislabeled #364 were found on review of this section.
