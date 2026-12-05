@@ -280,6 +280,16 @@ have merged since the Nov 28 #372 merge; #374 (documentation-only: demo script a
 evidence updates) merged Nov 29 and is already reflected in the evidence files it touched, so no
 further content below changed as a result of this check.
 
+**Second final check performed Wed Dec 2** (Sprint Plan Phase D / QA Plan A1's own Dec 2 row):
+re-checked every PR and issue number below again against live GitHub state. #378 (Dec 1 report
+final-check and demo-recording readiness log) merged Dec 2 (documentation-only; its content is
+already folded into this section and `risk-demo-recording-log.md`). No other Risk-related PR
+merged since. The core application workflows passed on commit `9cda42445` (the #378 merge
+commit): `Build code` ([run 47007980667](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/47007980667)) and `Demo environment` ([run 47007980581](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/47007980581));
+`Extract locales` ([run 47007980434](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/47007980434)) failed, the known pre-existing/unrelated workflow not
+tracked as a blocking check in this project. No content below changed as a result of this second
+check beyond the "Open items" update.
+
 All test counts and coverage figures below are copied from CI, not written from memory:
 
 - Unit + component job (`Unit tests`), run [46067807632](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46067807632), commit `31943be8`, main, 2026-11-27.
@@ -312,8 +322,8 @@ Key merged PRs (chronological; full list is the GitHub audit, Section 4, due Dec
 
 **Not yet shipped / still open** (not counted as shipped functionality above — see "Open items" below for detail):
 
-- #365 — regression test confirming the what-if simulator inherits the #323 cash-exclusion fix (QA D-02, Risk side); references #355, Risk side only. Open, awaiting Arthur's post-freeze approval and Raniya's QA-log confirmation; recorded as late work per the Nov 25 freeze.
-- #351 — Risk UI redesign (closes #350): visual/layout redesign of Risk summary, Warnings, Thresholds, Target allocation and the What-if simulator. Open, not merged; no business-logic or API changes, presentational only.
+- #365 — regression test confirming the what-if simulator inherits the #323 cash-exclusion fix (QA D-02, Risk side); references #355, Risk side only. `CHANGES_REQUESTED`; awaiting Tharun's formal approval, Arthur's post-freeze approval, and Raniya's QA-log confirmation; recorded as late work per the Nov 25 freeze.
+- #351 — Risk UI redesign (closes #350): visual/layout redesign of Risk summary, Warnings, Thresholds, Target allocation and the What-if simulator. Approved by Tharun but not merged; a minor rounding-display issue and feature-freeze coordination with Arthur/Raniya are still unresolved; no business-logic or API changes, presentational only.
 
 #### Test suite (by layer, CI-verified)
 
@@ -347,13 +357,13 @@ Key merged PRs (chronological; full list is the GitHub audit, Section 4, due Dec
 
 Risk usability checklist (R-01–R-10): 9 PASS, 1 FAIL (R-09, dark-theme contrast — shared root cause #342, fixed and re-verified). Bug issues filed from this pass: #341 (score numbers unlabelled) and #343 (target-allocation wording) — both closed same week with regression tests (#336, #348).
 
-Dashboard-level cross-check (D-02, QA C/D section): Risk what-if's `portfolio.valueBefore` disagreed with Charts/Dashboard (10,640 vs 10,140) — same root cause as carry-over issue #323 (synthetic CASH holding double-counted), extending to a fourth caller (`WhatIfService`) that hadn't been locked down by a test. Fixed in #362 (production fix) and #365 (regression test + QA-log update, late/post-freeze). On #365, Tharun confirmed there are no remaining technical concerns with the regression test itself, but formal PR approval is still pending on the procedural items: Arthur's post-freeze approval and Raniya's QA-log confirmation. Overview's separate 9,640 reading is a distinct, still-open discrepancy outside the Risk module; #355 stays open for that.
+Dashboard-level cross-check (D-02, QA C/D section): Risk what-if's `portfolio.valueBefore` disagreed with Charts/Dashboard (10,640 vs 10,140) — same root cause as carry-over issue #323 (synthetic CASH holding double-counted), extending to a fourth caller (`WhatIfService`) that hadn't been locked down by a test. The production fix is merged in #362. The regression test and QA-log update are proposed separately in #365, which has **not yet merged** — so the test coverage for this fix is still pending, even though the fix itself is live. On #365, Tharun confirmed there are no further technical concerns with the regression test itself, but his formal `CHANGES_REQUESTED` review has not been superseded by an approval, and approval is still pending on the procedural items: Arthur's explicit post-freeze approval and Raniya's confirmation of the shared QA-log update. Overview's separate 9,640 reading is a distinct, still-open discrepancy outside the Risk module; #355 stays open for that.
 
-#### Open items as of the Dec 1 final check
+#### Open items as of the Dec 2 final check
 
 - #355 (QA D-02) stays open: Overview's 9,640 figure is unreconciled.
-- PR #365 awaiting Arthur's and Raniya's sign-off before merge (no outstanding technical concerns on the test itself; re-requested from both as of Nov 29).
-- PR #351 (Risk UI redesign, closes #350) is open and unmerged — presentational only, not yet shipped.
+- PR #365 is `CHANGES_REQUESTED` on GitHub from two formal reviews: Tharun's Nov 26 review (superseded on the technical points by his own Nov 27 comments confirming "no further technical concerns," but never formally re-submitted as an approval) and Arthur's Nov 27 review (a PR-description wording fix only, no code change, addressed by Sesha on Nov 28). Outstanding before merge: Tharun's formal approval, Arthur's explicit post-freeze approval, and Raniya's confirmation of the shared QA-log update — none of which has been given yet.
+- PR #351 (Risk UI redesign, closes #350) is approved by Tharun but still unmerged. Two items from his approval comment remain unresolved: a minor display issue (a 99.96% target-allocation total still rounds to show "100% / 100%", relying on color alone to signal it's incomplete) and feature-freeze coordination (Arthur was asked on Nov 24 to confirm this presentational-only redesign was permitted after the UI freeze; no response from Arthur or Raniya is recorded on the PR). Presentational only, no business-logic or API changes either way.
 - No committed Nov 12 demo acceptance record found in the repo; flagged to Arthur rather than assumed.
 - No other open Risk defects as of this check (#341, #343, #342 all closed with regression tests).
 - Demo segment: see `project-docs/iteration-3/evidence/risk-demo-recording-log.md` for recording status.
@@ -369,6 +379,10 @@ Dashboard-level cross-check (D-02, QA C/D section): Risk what-if's `portfolio.va
 - **Final report revision:** December 1, 2026
 - **December 1 source and CI baseline:** `1eb85899f`
 - **Finalization tracking issue:** #381
+- **Final report verification:** December 2, 2026
+- **December 2 source and CI baseline:** `005e3fbd0`
+- **Confirmed demonstration baseline (DEMO_SHA):** `1eb8589`
+- **Final verification issue:** #385
 - **Repository baseline:** `3b1179fe1` (main, after PR #362)
 - **Issue:** #366
 
@@ -961,6 +975,59 @@ measurement was performed on December 1 during documentation preparation.
 - [Extract Locales - Failed job](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46537110607/job/142265878037)
 - [Daily PR Fallback - Run 46637136669](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46637136669)
 
+###### December 2 Final CI Verification
+
+On December 2, 2026, the local source worktree was synchronized
+with main commit `005e3fbd0`.
+
+The GitHub Actions job results were independently verified.
+
+| Workflow or check      | Result |
+| ---------------------- | ------ |
+| Application build      | PASS   |
+| Unit tests             | PASS   |
+| Component tests        | PASS   |
+| Lint and format        | PASS   |
+| Live integration tests | PASS   |
+| Browser E2E tests      | PASS   |
+| Extract Locales        | FAIL   |
+| Daily PR Fallback      | FAIL   |
+
+All six core application build and testing jobs passed.
+
+The Extract Locales workflow failed because GitHub Actions was
+not permitted to create or approve pull requests.
+
+The Daily PR Fallback workflow failed with HTTP 401 Bad credentials
+during a GitHub API request. The precise reason for the rejection
+of the configured credentials was not established.
+
+Both failures concern repository automation rather than failed
+application builds or tests. They remain outstanding and must
+not be excluded from the overall CI audit.
+
+The confirmed demonstration baseline is `1eb8589`, following
+the merge of PR #246.
+
+A Git comparison between that commit and `005e3fbd0` identified
+13 changed files, all within project documentation. No application
+source changes were identified between these two baselines.
+
+This confirms source equivalence for application code, but does
+not establish that the local Docker image was rebuilt from the
+confirmed demonstration baseline.
+
+Historical test counts and coverage measurements remain attributed
+to their original commits. No new local application regression
+suite or coverage measurement was performed for this audit.
+
+**Supporting CI evidence:**
+
+- [Build Code - Run 46823114617](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46823114617)
+- [Demo Environment - Run 46823114286](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46823114286)
+- [Extract Locales - Failed job](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46823114237/job/143261466055)
+- [Daily PR Fallback - Failed job](https://github.com/Ghostfolio-Group-1/ghostfolio-software-engineering-project-g1/actions/runs/46935277820/job/143655147454)
+
 ##### 8.8 Code Coverage Analysis
 
 In addition to verifying successful test execution, I analyzed the code coverage artifact generated by GitHub Actions to evaluate the extent to which the automated tests exercised the implemented Tax functionality.
@@ -1082,14 +1149,14 @@ For these reasons, coverage results are considered alongside numerical assertion
 
 Development was tracked through GitHub issues, feature branches, pull requests and automated CI workflows.
 
-My contributions across the three iterations consisted of 52 authored and merged pull requests according to the December 1 contribution audit.
+My contributions across the three iterations consisted of 53 authored and merged pull requests according to the December 2 contribution audit.
 
 | Iteration                               | Authored and merged PRs |
 | --------------------------------------- | ----------------------: |
 | Iteration 1 — Design and Data Modelling |                      11 |
 | Iteration 2 — Backend Development       |                      21 |
-| Iteration 3 — Frontend and QA           |                      20 |
-| **Total**                               |                  **52** |
+| Iteration 3 — Frontend and QA           |                      21 |
+| **Total**                               |                  **53** |
 
 These figures exclude pull requests authored by other team members that I reviewed or helped merge.
 
@@ -1099,7 +1166,7 @@ Peer review helped identify issues relating to financial calculations, documenta
 
 AI-assisted development was used to support implementation, debugging, test preparation and documentation. Generated changes were reviewed and validated through the applicable development and testing processes.
 
-The December 1 contribution inventory will be reconciled against the final team audit during the December 2-4 report verification period.
+The December 2 contribution inventory includes PR #382 and will be reconciled against the final team audit on December 4 before submission.
 
 ##### 9.1 Scrum Master Responsibilities During Iteration 2
 
@@ -1206,11 +1273,19 @@ This review demonstrates the importance of verifying implementation scope, numer
 
 ##### 9.3 GitHub Collaboration Evidence
 
-The December 1 contribution audit identified 52 pull requests authored
+The December 2 contribution audit identified 53 pull requests authored
 by me and merged across the three development iterations, including
-the final report draft in PR #367 and demonstration evidence in PR #376.
+the final report draft in PR #367, demonstration evidence in PR #376
+and report finalization in PR #382.
 
-A separate GitHub reviewer search returned 61 distinct pull requests.
+PR #382 was independently approved on December 1 at 17:43:50 UTC
+and merged at 17:44:03 UTC. Its Build Code, Demo Environment and
+Docker Image CD workflows all passed.
+
+The previous December 1 audit recorded 52 authored merged PRs
+before the merge of PR #382.
+
+The December 2 GitHub reviewer search returned 61 distinct pull requests.
 Two self-authored PRs, #98 and #104, were excluded, leaving 59 distinct
 pull requests authored by other contributors.
 
@@ -1328,6 +1403,23 @@ was not performed.
 A fresh local rebuild was deferred because of limited available
 system memory and the previous build interruption.
 
+On December 2, the three local demonstration containers were
+again verified as healthy. The health endpoint returned HTTP
+200 OK, and the original PostgreSQL persistent volume remained
+available.
+
+The running application still used the November 18 image
+`14ce62131c80`.
+
+The team confirmed `1eb8589` as DEMO_SHA. Although the latest
+main source was synchronized and its application code was
+equivalent to DEMO_SHA, the local running image was not verified
+as a build of that commit.
+
+Issue #381 remains responsible for recording, playback verification
+and delivery. The December 2 report audit is tracked separately
+under Issue #385.
+
 Current-build manual verification of the monetary-formatting
 improvements, final visual QA, timed rehearsal, recording and
 delivery remain pending.
@@ -1335,6 +1427,10 @@ delivery remain pending.
 The [demonstration script](../evidence/tax-demo-script.md) and
 [recording verification log](../evidence/tax-demo-recording-log.md)
 document the current preparation status under Issue #381.
+
+The [December 2 final verification audit](../evidence/tax-final-verification-2026-12-02.md)
+records the repository, CI, contribution and issue-status checks
+performed under Issue #385.
 
 #### 11. Conclusion
 
